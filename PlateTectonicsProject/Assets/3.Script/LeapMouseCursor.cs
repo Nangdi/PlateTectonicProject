@@ -1,4 +1,4 @@
-using System.Collections;
+ï»¿using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 using System.Runtime.InteropServices;
@@ -33,22 +33,22 @@ public class LeapMouseCursor : MonoBehaviour
 
 
     public LeapServiceProvider leapServiceProvider;
-    public float OffTime =30f; //¼ÕÀÌ ÀÎ½ÄµÇÁö¾ÊÀ»¶§ OFFµÇ±â±îÁöÀÇ ½Ã°£
-    public float timer; //¼ÕÀÌ ÀÎ½ÄµÇÁö ¾ÊÀ»¶§ÀÇ Å¸ÀÌ¸Ó
-    public ActionState actionState; //ÇöÀç ÇÃ·¹ÀÌ¾îÀÇ »óÅÂ
-    public PlayerNum playerNum; //ÇÃ·¹ÀÌ¾î ¹øÈ£
-    public GameObject cursorObject; //¸ğ¼Ç¿¡ µû¶ó ¿òÁ÷ÀÌ´Â ÇÃ·¹ÀÌ¾îÀÇ Ä¿¼­
-    private RectTransform cursorRect; //Ä¿¼­ÀÇ Rect
-    public GraphicRaycaster raycaster; //Ä¿¼­°¡ UI¸¦ °¨ÁöÇÏ±â À§ÇÑ ray
-    private GameObject lastObject; //Ä¿¼­°¡ btnÀ» ¹ş¾î³µ´ÂÁö ¾Ë±âÀ§ÇØ ´ã¾ÆµÎ´Â ¸¶Áö¸·¿¡ °¨ÁöÇÑ ¿ÀºêÁ§Æ®
-    public PlusButton lastbtn; //Ä¿¼­°¡ ¸¶Áö¸·À¸·Î Å¬¸¯ÇÑ ¹öÆ°
-    public GuidePanel gudie; //ÇÃ·¹ÀÌ¾îÀÇ »óÅÂ¿¡ µû¶ó ¾È³»¹®±¸°¡ ´Ş¶óÁö´Â °¡ÀÌµåÆÇ³Ú
-    private float previousDistance; //¿òÁ÷ÀÌ±âÀü µÎ¼ÕÀÇ °Å¸®
-    private float previousYDistance; // ¿òÁ÷ÀÌ±âÀü µÎ¼ÕÀÇ yÁÂÇ¥ÀÇ °Å¸®
-    private float waitTime = 1.0f; //ÇÑ¼Õ¸¸ ÀÎ½ÄµÈ »óÅÂ¿¡¼­ µÎ¼ÕÀÌ ÀÎ½ÄµÉ¶§ ¼ÕÀÌ Áß¾ÓÀ¸·Î °¥ ½Ã°£À» ÁÖ´Â À¯¿¹½Ã°£
-    private bool IsHandsInitialized; //À¯¿¹½Ã°£ÀÌ Áö³­ÈÄ ¹Ù²î´Â bool°ª
+    public float OffTime =30f; //ì†ì´ ì¸ì‹ë˜ì§€ì•Šì„ë•Œ OFFë˜ê¸°ê¹Œì§€ì˜ ì‹œê°„
+    public float timer; //ì†ì´ ì¸ì‹ë˜ì§€ ì•Šì„ë•Œì˜ íƒ€ì´ë¨¸
+    public ActionState actionState; //í˜„ì¬ í”Œë ˆì´ì–´ì˜ ìƒíƒœ
+    public PlayerNum playerNum; //í”Œë ˆì´ì–´ ë²ˆí˜¸
+    public GameObject cursorObject; //ëª¨ì…˜ì— ë”°ë¼ ì›€ì§ì´ëŠ” í”Œë ˆì´ì–´ì˜ ì»¤ì„œ
+    private RectTransform cursorRect; //ì»¤ì„œì˜ Rect
+    public GraphicRaycaster raycaster; //ì»¤ì„œê°€ UIë¥¼ ê°ì§€í•˜ê¸° ìœ„í•œ ray
+    private GameObject lastObject; //ì»¤ì„œê°€ btnì„ ë²—ì–´ë‚¬ëŠ”ì§€ ì•Œê¸°ìœ„í•´ ë‹´ì•„ë‘ëŠ” ë§ˆì§€ë§‰ì— ê°ì§€í•œ ì˜¤ë¸Œì íŠ¸
+    public PlusButton lastbtn; //ì»¤ì„œê°€ ë§ˆì§€ë§‰ìœ¼ë¡œ í´ë¦­í•œ ë²„íŠ¼
+    public GuidePanel gudie; //í”Œë ˆì´ì–´ì˜ ìƒíƒœì— ë”°ë¼ ì•ˆë‚´ë¬¸êµ¬ê°€ ë‹¬ë¼ì§€ëŠ” ê°€ì´ë“œíŒë„¬
+    private float previousDistance; //ì›€ì§ì´ê¸°ì „ ë‘ì†ì˜ ê±°ë¦¬
+    private float previousYDistance; // ì›€ì§ì´ê¸°ì „ ë‘ì†ì˜ yì¢Œí‘œì˜ ê±°ë¦¬
+    private float waitTime = 1.0f; //í•œì†ë§Œ ì¸ì‹ëœ ìƒíƒœì—ì„œ ë‘ì†ì´ ì¸ì‹ë ë•Œ ì†ì´ ì¤‘ì•™ìœ¼ë¡œ ê°ˆ ì‹œê°„ì„ ì£¼ëŠ” ìœ ì˜ˆì‹œê°„
+    private bool IsHandsInitialized; //ìœ ì˜ˆì‹œê°„ì´ ì§€ë‚œí›„ ë°”ë€ŒëŠ” boolê°’
     private Vector3 clickSCale = new Vector3(0.5f,0.5f,0.5f);
-    //¿É¼ÇÃ¢¿¡¼­ Ä¿½ºÅÒ ¼³Á¤ÇÒ ¼ö ÀÖ°Ô ÇØ¾ßÇÏ´Â °Íµé
+    //ì˜µì…˜ì°½ì—ì„œ ì»¤ìŠ¤í…€ ì„¤ì •í•  ìˆ˜ ìˆê²Œ í•´ì•¼í•˜ëŠ” ê²ƒë“¤
     public float mouseSpeed= 0.5f;
     public float motionSensitivity = 0.025f;
     public float handHeight= 0.3f;
@@ -59,30 +59,40 @@ public class LeapMouseCursor : MonoBehaviour
     public Transform particlePool;
     private bool isTrigger;
 
-    //¼Õ¹Ù´ÚÁã´Â ¾Ö´Ï¸ŞÀÌ¼Ç º¯¼öµé
+    //ì†ë°”ë‹¥ì¥ëŠ” ì• ë‹ˆë©”ì´ì…˜ ë³€ìˆ˜ë“¤
     public UnityEngine.UI.Image cursorImage;
-    public Sprite palmSprite; // ¼Õ¹Ù´Ú ½ºÇÁ¶óÀÌÆ®
-    public Sprite fistSprite; // ÁÖ¸Ô ½ºÇÁ¶óÀÌÆ®
-    private Tween currentTween; // ÇöÀç ÁøÇà ÁßÀÎ Æ®À©
+    public Sprite palmSprite; // ì†ë°”ë‹¥ ìŠ¤í”„ë¼ì´íŠ¸
+    public Sprite fistSprite; // ì£¼ë¨¹ ìŠ¤í”„ë¼ì´íŠ¸
+    private Tween currentTween; // í˜„ì¬ ì§„í–‰ ì¤‘ì¸ íŠ¸ìœˆ
 
-    private float cumulativeDistance = 0f;   // ´©ÀûµÈ °Å¸®
-    private float cumulativeYDistance = 0f;  // ´©ÀûµÈ YÃà °Å¸®
-    private float checkInterval = 0.1f;      // ¸Å 0.1ÃÊ¸¶´Ù µ¿ÀÛÀ» Ã¼Å©
-    private float lastCheckTime = 0f;        // ¸¶Áö¸·À¸·Î Ã¼Å©ÇÑ ½Ã°£
+    [Header("í”Œë ˆì´ì–´ ìƒ‰ìƒ")]
+    [Tooltip("Assets/2.Model/Prefabs ì˜ Player1Color / player2Color ë¨¸í‹°ë¦¬ì–¼. " +
+             "ë¹„ì›Œë‘ë©´ playerNumì— ë§ëŠ” ì´ë¦„ìœ¼ë¡œ ìë™ìœ¼ë¡œ ì°¾ì•„ ì“´ë‹¤.")]
+    [SerializeField]
+    private Material playerColorMaterial;
+
+    /// <summary>playerNum ìˆœì„œëŒ€ë¡œì˜ ë¨¸í‹°ë¦¬ì–¼ ì´ë¦„(Assets/2.Model/Prefabs).</summary>
+    private static readonly string[] PlayerColorMaterialNames = { "Player1Color", "player2Color" };
+
+    private float cumulativeDistance = 0f;   // ëˆ„ì ëœ ê±°ë¦¬
+    private float cumulativeYDistance = 0f;  // ëˆ„ì ëœ Yì¶• ê±°ë¦¬
+    private float checkInterval = 0.1f;      // ë§¤ 0.1ì´ˆë§ˆë‹¤ ë™ì‘ì„ ì²´í¬
+    private float lastCheckTime = 0f;        // ë§ˆì§€ë§‰ìœ¼ë¡œ ì²´í¬í•œ ì‹œê°„
     private float motiondistance;
     void Start()
     {
 
         cursorRect = GetComponent<RectTransform>();
         cursorImage = GetComponent<UnityEngine.UI.Image>();
-        // playecursor »óÅÂ ÃÊ±âÈ­ : off»óÅÂ½ÃÀÛ
+        ApplyPlayerColor();
+        // playecursor ìƒíƒœ ì´ˆê¸°í™” : offìƒíƒœì‹œì‘
         UpdateCursorState(ActionState.Off);
         gameObject.SetActive(false);
         //clickSequence = DOTween.Sequence();
 
-        //// Append: ¼øÂ÷ÀûÀ¸·Î ½ÇÇà (Ã¹ ¹øÂ° ¾Ö´Ï¸ŞÀÌ¼ÇÀÌ ³¡³ª°í µÎ ¹øÂ°°¡ ½ÇÇàµÊ)
-        //clickSequence.Append(cursorObject.transform.DOScale(0.5f, 0.2f));  // ±× ÈÄ¿¡ 1ÃÊ µ¿¾È ½ºÄÉÀÏÀ» 0.5·Î ÁÙÀÓ
-        //clickSequence.Append(cursorObject.transform.DOScale(1, 0.2f));  // ±× ÈÄ¿¡ 1ÃÊ µ¿¾È ½ºÄÉÀÏÀ» 0.5·Î ÁÙÀÓ
+        //// Append: ìˆœì°¨ì ìœ¼ë¡œ ì‹¤í–‰ (ì²« ë²ˆì§¸ ì• ë‹ˆë©”ì´ì…˜ì´ ëë‚˜ê³  ë‘ ë²ˆì§¸ê°€ ì‹¤í–‰ë¨)
+        //clickSequence.Append(cursorObject.transform.DOScale(0.5f, 0.2f));  // ê·¸ í›„ì— 1ì´ˆ ë™ì•ˆ ìŠ¤ì¼€ì¼ì„ 0.5ë¡œ ì¤„ì„
+        //clickSequence.Append(cursorObject.transform.DOScale(1, 0.2f));  // ê·¸ í›„ì— 1ì´ˆ ë™ì•ˆ ìŠ¤ì¼€ì¼ì„ 0.5ë¡œ ì¤„ì„
 
 
     }
@@ -93,20 +103,20 @@ public class LeapMouseCursor : MonoBehaviour
 
     void Update()
     {
-        // Leap Motion¿¡¼­ ÇÁ·¹ÀÓ µ¥ÀÌÅÍ¸¦ °¡Á®¿È
+        // Leap Motionì—ì„œ í”„ë ˆì„ ë°ì´í„°ë¥¼ ê°€ì ¸ì˜´
         Frame frame = leapServiceProvider.CurrentFrame;
-        // ¼ÕÀÌ °¨ÁöµÇ¾ú´ÂÁö È®ÀÎ
+        // ì†ì´ ê°ì§€ë˜ì—ˆëŠ”ì§€ í™•ì¸
         if (frame.Hands.Count > 0)
         {
-            //¼ÕÀÌ°¨ÁöµÆÀ»¶§ Å¸ÀÌ¸Ó ÃÊ±âÈ­
+            //ì†ì´ê°ì§€ëì„ë•Œ íƒ€ì´ë¨¸ ì´ˆê¸°í™”
             timer = 0f;
-            //¿À¸¥¼Õ ¿ì¼±ÃßÀû
+            //ì˜¤ë¥¸ì† ìš°ì„ ì¶”ì 
             Hand hand = frame.Hands.Count > 1 ? frame.Hands[1] : frame.Hands[0];
-            //¼ÕÀ§Ä¡¿Í °ÔÀÓ¾ÀÀÇ mouseObject ¸ÅÇÎ
+            //ì†ìœ„ì¹˜ì™€ ê²Œì„ì”¬ì˜ mouseObject ë§¤í•‘
             MapHandToCursor(hand);
             RaycastUI(hand);
            
-            //¹öÆ°À» Å¬¸¯ÇÏ°í ¼ÕµÎ°³°¡ ÀÎ½ÄµÇ¾î ÀÖÀ»¶§
+            //ë²„íŠ¼ì„ í´ë¦­í•˜ê³  ì†ë‘ê°œê°€ ì¸ì‹ë˜ì–´ ìˆì„ë•Œ
             if(actionState == ActionState.Select && frame.Hands.Count == 2)
             {
 
@@ -136,9 +146,9 @@ public class LeapMouseCursor : MonoBehaviour
         }
         else
         {
-            //¼ÕÀÌ°¨ÁöµÇÁö ¾ÊÀ»½Ã ÀÏÁ¤½Ã°£ÀÌ Èå¸¥ÈÄ state¸¦ Off·Î ¹Ù²ã¼­ ¸ğµç ¿ä¼Ò¸¦ ÃÊ±âÈ­ÇÑ´Ù.
-            //ÄÑ³õÀº ÆĞ³Î , ÇÃ·¹ÀÌ¾î °¡ÀÌµå¸àÆ® , 
-            //ÀÎ½ÄµÆÀ»¶§ timer ÃÊ±âÈ­¿Í Active°¡ ²¨Á³À»¶§ ÄÑÁÙ Manager¸¦ »õ·Î ¸¸µé¾î¾ß ÇÒ°Å°°À½
+            //ì†ì´ê°ì§€ë˜ì§€ ì•Šì„ì‹œ ì¼ì •ì‹œê°„ì´ íë¥¸í›„ stateë¥¼ Offë¡œ ë°”ê¿”ì„œ ëª¨ë“  ìš”ì†Œë¥¼ ì´ˆê¸°í™”í•œë‹¤.
+            //ì¼œë†“ì€ íŒ¨ë„ , í”Œë ˆì´ì–´ ê°€ì´ë“œë©˜íŠ¸ , 
+            //ì¸ì‹ëì„ë•Œ timer ì´ˆê¸°í™”ì™€ Activeê°€ êº¼ì¡Œì„ë•Œ ì¼œì¤„ Managerë¥¼ ìƒˆë¡œ ë§Œë“¤ì–´ì•¼ í• ê±°ê°™ìŒ
             IsHandsInitialized = false;
             if (lastbtn != null && actionState == ActionState.Select)
             {
@@ -184,27 +194,27 @@ public class LeapMouseCursor : MonoBehaviour
         //Debug.Log("mouse" + mouseX + ", " + mouseY);
         //Debug.Log("handPositon : " + handPosition);
 
-        //¸¶¿ì½º ¼Õ¶³¸²¶§¹®¿¡ Lerp »ç¿ë
+        //ë§ˆìš°ìŠ¤ ì†ë–¨ë¦¼ë•Œë¬¸ì— Lerp ì‚¬ìš©
         cursorRect.anchoredPosition = Vector2.Lerp(
-         cursorRect.anchoredPosition, // ÇöÀç À§Ä¡
-         UpdateCursorPosition(mouseX, mouseY), // ¸ñÇ¥ À§Ä¡
-         Time.deltaTime * (3 - (handStability * 2))   // º¸°£ ¼Óµµ
+         cursorRect.anchoredPosition, // í˜„ì¬ ìœ„ì¹˜
+         UpdateCursorPosition(mouseX, mouseY), // ëª©í‘œ ìœ„ì¹˜
+         Time.deltaTime * (3 - (handStability * 2))   // ë³´ê°„ ì†ë„
          );
     }
 
     private void RaycastUI(Hand hand)
     {
 
-        // Raycast¸¦ À§ÇÑ µ¥ÀÌÅÍ ÁØºñ
+        // Raycastë¥¼ ìœ„í•œ ë°ì´í„° ì¤€ë¹„
         PointerEventData pointerEventData = new PointerEventData(EventSystem.current)
         {
             position = cursorRect.position
         };
 
-        // °á°ú¸¦ ÀúÀåÇÒ ¸®½ºÆ® »ı¼º
+        // ê²°ê³¼ë¥¼ ì €ì¥í•  ë¦¬ìŠ¤íŠ¸ ìƒì„±
         List<RaycastResult> results = new List<RaycastResult>();
 
-        // Raycast ¼öÇà
+        // Raycast ìˆ˜í–‰
         raycaster.Raycast(pointerEventData, results );
 
         if (results.Count > 0)
@@ -214,28 +224,28 @@ public class LeapMouseCursor : MonoBehaviour
             {
                 targetObject = targetObject.transform.parent.gameObject;
             }
-            // PointerEnter ÀÌº¥Æ® ¹ß»ı
+            // PointerEnter ì´ë²¤íŠ¸ ë°œìƒ
             if (lastObject != targetObject)
             {
-                // ÀÌÀü¿¡ È£¹öµÈ ¿ÀºêÁ§Æ®°¡ ÀÖÀ» °æ¿ì PointerExit ÀÌº¥Æ® ¹ß»ı
+                // ì´ì „ì— í˜¸ë²„ëœ ì˜¤ë¸Œì íŠ¸ê°€ ìˆì„ ê²½ìš° PointerExit ì´ë²¤íŠ¸ ë°œìƒ
                 if (lastObject != null)
                 {
                     ExecuteEvents.Execute(lastObject, pointerEventData, ExecuteEvents.pointerExitHandler);
                 }
 
-                // »õ·Î¿î ¿ÀºêÁ§Æ®¿¡ PointerEnter ÀÌº¥Æ® ¹ß»ı
+                // ìƒˆë¡œìš´ ì˜¤ë¸Œì íŠ¸ì— PointerEnter ì´ë²¤íŠ¸ ë°œìƒ
                 ExecuteEvents.Execute(targetObject, pointerEventData, ExecuteEvents.pointerEnterHandler);
-                lastObject = targetObject; // ÇöÀç È£¹öµÈ ¿ÀºêÁ§Æ® ¾÷µ¥ÀÌÆ®
+                lastObject = targetObject; // í˜„ì¬ í˜¸ë²„ëœ ì˜¤ë¸Œì íŠ¸ ì—…ë°ì´íŠ¸
             }
           
         }
         else
         {
-            // PointerExit ÀÌº¥Æ® ¹ß»ı
+            // PointerExit ì´ë²¤íŠ¸ ë°œìƒ
             if (lastObject != null)
             {
                 ExecuteEvents.Execute(lastObject, pointerEventData, ExecuteEvents.pointerExitHandler);
-                lastObject = null; // È£¹öµÈ ¿ÀºêÁ§Æ® ÃÊ±âÈ­
+                lastObject = null; // í˜¸ë²„ëœ ì˜¤ë¸Œì íŠ¸ ì´ˆê¸°í™”
             }
         }
        
@@ -245,17 +255,17 @@ public class LeapMouseCursor : MonoBehaviour
     public void SimulateMouseClick()
     {
 
-        // ¸¶¿ì½º Å¬¸¯À» ½Ã¹Ä·¹ÀÌ¼ÇÇÏ±â À§ÇØ Å¬¸¯ ÀÌº¥Æ® »ı¼º
+        // ë§ˆìš°ìŠ¤ í´ë¦­ì„ ì‹œë®¬ë ˆì´ì…˜í•˜ê¸° ìœ„í•´ í´ë¦­ ì´ë²¤íŠ¸ ìƒì„±
         PointerEventData pointerEventData = new PointerEventData(EventSystem.current);
         pointerEventData.position = cursorRect.position;
         pointerEventData.pointerClick = gameObject;
 
 
-        // Å¬¸¯ÇÒ ´ë»ó ¿ÀºêÁ§Æ® °¨Áö
+        // í´ë¦­í•  ëŒ€ìƒ ì˜¤ë¸Œì íŠ¸ ê°ì§€
         List<RaycastResult> raycastResults = new List<RaycastResult>();
         raycaster.Raycast(pointerEventData, raycastResults);
 
-        // + ¹öÆ°À» ´­·¶À»¶§¸¸. ½Ã¹Ä·¹ÀÌ¼Ç ¹öÆ°´©¸¦¶© µû·Î ¸¸µé¾î¾ßÇÔ
+        // + ë²„íŠ¼ì„ ëˆŒë €ì„ë•Œë§Œ. ì‹œë®¬ë ˆì´ì…˜ ë²„íŠ¼ëˆ„ë¥¼ë• ë”°ë¡œ ë§Œë“¤ì–´ì•¼í•¨
         GameObject clickedObject;
         if (raycastResults.Count > 0)
         {
@@ -270,12 +280,12 @@ public class LeapMouseCursor : MonoBehaviour
             clickedObject = raycastResults[0].gameObject;
 
             }
-            // °¨ÁöµÈ ¹öÆ° °¡Á®¿À±â
-            //Å¬¸¯ÀÌº¥Æ® ¹ß»ı
+            // ê°ì§€ëœ ë²„íŠ¼ ê°€ì ¸ì˜¤ê¸°
+            //í´ë¦­ì´ë²¤íŠ¸ ë°œìƒ
 
-            //+¹öÆ°À» ´­·µÀ»¶§¿Í ½Ã¹Ä·¹ÀÌ¼Ç ¹öÆ°À» ´­·¶À»¶§ÀÇ ±â´ÉÀ» ³ª´²¾ßÇÒ°Å°°À½
+            //+ë²„íŠ¼ì„ ëˆŒëŸ¿ì„ë•Œì™€ ì‹œë®¬ë ˆì´ì…˜ ë²„íŠ¼ì„ ëˆŒë €ì„ë•Œì˜ ê¸°ëŠ¥ì„ ë‚˜ëˆ ì•¼í• ê±°ê°™ìŒ
 
-            //´©¸¥ ÆÇ³Ú Rect AABB¿¡ Àü´ŞÇÏ±â , ÆÇ³ÚÀÇ ¿ì¼±¼øÀ§ Àü´ŞÇÏ±â
+            //ëˆ„ë¥¸ íŒë„¬ Rect AABBì— ì „ë‹¬í•˜ê¸° , íŒë„¬ì˜ ìš°ì„ ìˆœìœ„ ì „ë‹¬í•˜ê¸°
             ExecuteEvents.Execute(clickedObject, pointerEventData, ExecuteEvents.pointerClickHandler);
             if (lastbtn == null) return;
             if (playerNum == 0)
@@ -293,66 +303,66 @@ public class LeapMouseCursor : MonoBehaviour
     }
     public void StandbySimulation(Hand hand, Frame frame)
     {
-        // µÎ ¼ÕÀ» °¡Á®¿È
+        // ë‘ ì†ì„ ê°€ì ¸ì˜´
         Hand leftHand = frame.Hands[0];
         Hand rightHand = hand;
 
-        // µÎ ¼Õ¹Ù´ÚÀÇ À§Ä¡
+        // ë‘ ì†ë°”ë‹¥ì˜ ìœ„ì¹˜
         Vector3 leftHandPosition = leftHand.PalmPosition;
         Vector3 rightHandPosition = rightHand.PalmPosition;
 
-        // µÎ ¼Õ »çÀÌÀÇ °Å¸® °è»ê
+        // ë‘ ì† ì‚¬ì´ì˜ ê±°ë¦¬ ê³„ì‚°
         float currentDistance = Vector3.Distance(leftHandPosition, rightHandPosition);  // ZoomIn/ZoomOut
         float currentZDistance = Mathf.Abs(leftHandPosition.z - rightHandPosition.z);    // HandsMoveUpDown
         float currentYDistance = Mathf.Abs(leftHandPosition.y - rightHandPosition.y);  // ZoomIn/ZoomOut
 
-        // motionSensitivity¿¡ µû¸¥ °Å¸® ¹Î°¨µµ Á¶Á¤
+        // motionSensitivityì— ë”°ë¥¸ ê±°ë¦¬ ë¯¼ê°ë„ ì¡°ì •
         motiondistance = 0.01f + (0.03f * motionSensitivity);
 
-        // µÎ ¼ÕÀÇ °Å¸® Â÷ÀÌ °è»ê (ÇöÀç °Å¸®¿Í ÀÌÀü °Å¸®ÀÇ Â÷ÀÌ)
+        // ë‘ ì†ì˜ ê±°ë¦¬ ì°¨ì´ ê³„ì‚° (í˜„ì¬ ê±°ë¦¬ì™€ ì´ì „ ê±°ë¦¬ì˜ ì°¨ì´)
         float distanceDelta = currentDistance - previousDistance;
         float ZDistanceDelta = currentZDistance - previousYDistance;
 
-        // °Å¸® º¯È­·®À» ´©Àû
+        // ê±°ë¦¬ ë³€í™”ëŸ‰ì„ ëˆ„ì 
         //cumulativeDistance += Mathf.Abs(distanceDelta);
         //cumulativeYDistance += Mathf.Abs(yDistanceDelta);
-        // ÇöÀç ½Ã°£À» ±âÁØÀ¸·Î ÀÏÁ¤ ½Ã°£ °æ°ú ½Ã µ¿ÀÛÀ» Ã¼Å©
+        // í˜„ì¬ ì‹œê°„ì„ ê¸°ì¤€ìœ¼ë¡œ ì¼ì • ì‹œê°„ ê²½ê³¼ ì‹œ ë™ì‘ì„ ì²´í¬
         if (Time.time - lastCheckTime >= checkInterval)
         {
             lastCheckTime = Time.time;
 
             switch (lastbtn.handAction)
             {
-                case PlusButton.HandAction.ZoomOut: // ¼ÕÀÌ °¡±î¿öÁú ¶§ : ¼ö·Å
+                case PlusButton.HandAction.ZoomOut: // ì†ì´ ê°€ê¹Œì›Œì§ˆ ë•Œ : ìˆ˜ë ´
                     if (currentDistance < 0.05f +((0.2f-0.05f) * motionSensitivity)) // .15
                     {
-                        Debug.Log("¼ö·ÅÇü °æ°è : ¼ÕÀÌ °¡±î¿öÁü");
+                        Debug.Log("ìˆ˜ë ´í˜• ê²½ê³„ : ì†ì´ ê°€ê¹Œì›Œì§");
                         SimulationPlay();
-                        cumulativeDistance = 0f;  // ´©Àû °Å¸® ÃÊ±âÈ­
+                        cumulativeDistance = 0f;  // ëˆ„ì  ê±°ë¦¬ ì´ˆê¸°í™”
                     }
                     break;
 
-                case PlusButton.HandAction.ZoomIn: // ¼ÕÀÌ ¸Ö¾îÁú ¶§ : ¹ß»ê 0.45
+                case PlusButton.HandAction.ZoomIn: // ì†ì´ ë©€ì–´ì§ˆ ë•Œ : ë°œì‚° 0.45
                     if (currentDistance > 0.2+((0.5f-0.2f) *motionSensitivity) )
                     {
-                        Debug.Log("¹ß»êÇü °æ°è : ¼ÕÀÌ ¸Ö¾îÁü");
+                        Debug.Log("ë°œì‚°í˜• ê²½ê³„ : ì†ì´ ë©€ì–´ì§");
                         SimulationPlay();
-                        cumulativeDistance = 0f;  // ´©Àû °Å¸® ÃÊ±âÈ­
+                        cumulativeDistance = 0f;  // ëˆ„ì  ê±°ë¦¬ ì´ˆê¸°í™”
                     }
                     break;
 
-                case PlusButton.HandAction.HandsMoveUpDown:  // ¼ÕÀÌ À§¾Æ·¡·Î ¸Ö¾îÁú ¶§ : º¸Á¸
+                case PlusButton.HandAction.HandsMoveUpDown:  // ì†ì´ ìœ„ì•„ë˜ë¡œ ë©€ì–´ì§ˆ ë•Œ : ë³´ì¡´
                     if ((currentZDistance > 0.1+ ((0.3-0.1)*motionSensitivity)) || (currentYDistance > 0.1 + ((0.3 - 0.1) * motionSensitivity)))
                     {
-                        Debug.Log("º¸Á¸Çü °æ°è : ¼ÕÀÌ À§¾Æ·¡·Î ¸Ö¾îÁü : " + (currentZDistance - previousYDistance));
+                        Debug.Log("ë³´ì¡´í˜• ê²½ê³„ : ì†ì´ ìœ„ì•„ë˜ë¡œ ë©€ì–´ì§ : " + (currentZDistance - previousYDistance));
                         SimulationPlay();
-                        cumulativeYDistance = 0f;  // ´©Àû YÃà °Å¸® ÃÊ±âÈ­
+                        cumulativeYDistance = 0f;  // ëˆ„ì  Yì¶• ê±°ë¦¬ ì´ˆê¸°í™”
                     }
                     break;
             }
         }
 
-        // ÇöÀç °Å¸®¸¦ ÀÌÀü °Å¸®·Î ¾÷µ¥ÀÌÆ®
+        // í˜„ì¬ ê±°ë¦¬ë¥¼ ì´ì „ ê±°ë¦¬ë¡œ ì—…ë°ì´íŠ¸
         previousDistance = currentDistance;
         previousYDistance = currentZDistance;
     }
@@ -365,9 +375,9 @@ public class LeapMouseCursor : MonoBehaviour
 
     IEnumerator InitializeHands(Hand leftHand, Hand rightHand)
     {
-        yield return new WaitForSeconds(waitTime);  // 1ÃÊ ´ë±â
+        yield return new WaitForSeconds(waitTime);  // 1ì´ˆ ëŒ€ê¸°
 
-        // µÎ ¼ÕÀÇ Ã¹ ¹øÂ° °Å¸® °è»ê (À¯¿¹ ½Ã°£ ÈÄ)
+        // ë‘ ì†ì˜ ì²« ë²ˆì§¸ ê±°ë¦¬ ê³„ì‚° (ìœ ì˜ˆ ì‹œê°„ í›„)
         Vector3 leftHandPosition = leftHand.PalmPosition;
         Vector3 rightHandPosition = rightHand.PalmPosition;
         previousDistance = Vector3.Distance(leftHandPosition, rightHandPosition);
@@ -378,7 +388,7 @@ public class LeapMouseCursor : MonoBehaviour
         cursorImage.DOFade(0, 0);
         isTrigger = false;
     }
-    //½Ã¹Ä·¹ÀÌ¼Ç Á¾·áÈÄ ºÎ¸£´Â ºñµğ¿ÀÆÇ³Ú 
+    //ì‹œë®¬ë ˆì´ì…˜ ì¢…ë£Œí›„ ë¶€ë¥´ëŠ” ë¹„ë””ì˜¤íŒë„¬ 
     public void SimulationPlay()
     {
         cursorImage.DOFade(1, 0 );
@@ -386,18 +396,81 @@ public class LeapMouseCursor : MonoBehaviour
         IsHandsInitialized = false;
         lastbtn.PlaySimulrator();
     }
-    public void ChangeToFist()
+    #region í”Œë ˆì´ì–´ ìƒ‰ìƒ
+
+    /// <summary>
+    /// ì»¤ì„œ ì´ë¯¸ì§€ ìƒ‰ì„ í”Œë ˆì´ì–´ ìƒ‰ìƒ ë¨¸í‹°ë¦¬ì–¼ì˜ ìƒ‰ìœ¼ë¡œ ë§ì¶˜ë‹¤.
+    /// ì•ŒíŒŒëŠ” DOFadeê°€ ë‹¤ë£¨ëŠ” ê°’ì´ë¯€ë¡œ ê±´ë“œë¦¬ì§€ ì•ŠëŠ”ë‹¤.
+    /// </summary>
+    public void ApplyPlayerColor()
     {
-        // ÇöÀç Æ®À©ÀÌ ½ÇÇà ÁßÀÌ¸é Ãë¼Ò
-        if (currentTween != null && currentTween.IsActive())
+        if (cursorImage == null) return;
+
+        Material source = ResolvePlayerColorMaterial();
+        if (source == null)
         {
-            currentTween.Kill(); // ÁøÇà ÁßÀÎ Æ®À© Ãë¼Ò
+            Debug.LogWarning($"[LeapMouseCursor] {playerNum} ì˜ ìƒ‰ìƒ ë¨¸í‹°ë¦¬ì–¼" +
+                             $"('{GetPlayerColorMaterialName()}')ì„ ì°¾ì§€ ëª»í•´ ê¸°ì¡´ ìƒ‰ì„ ìœ ì§€í•©ë‹ˆë‹¤. " +
+                             "ì¸ìŠ¤í™í„°ì˜ Player Color Materialì— ì§ì ‘ ì—°ê²°í•´ ì£¼ì„¸ìš”.");
+            return;
         }
 
-        // ÁÖ¸ÔÀ¸·Î ½ºÇÁ¶óÀÌÆ® º¯°æ
+        Color color = ReadMaterialColor(source);
+        color.a = cursorImage.color.a;
+        cursorImage.color = color;
+    }
+
+    private string GetPlayerColorMaterialName()
+    {
+        int index = Mathf.Clamp((int)playerNum, 0, PlayerColorMaterialNames.Length - 1);
+        return PlayerColorMaterialNames[index];
+    }
+
+    /// <summary>
+    /// ì¸ìŠ¤í™í„°ì— ì—°ê²°ëœ ë¨¸í‹°ë¦¬ì–¼ì„ ìš°ì„  ì“°ê³ , ì—†ìœ¼ë©´ playerNumì— ë§ëŠ” ì´ë¦„ìœ¼ë¡œ ì°¾ëŠ”ë‹¤.
+    /// (í•´ë‹¹ ë¨¸í‹°ë¦¬ì–¼ì€ ButtonRoot í”„ë¦¬íŒ¹ì´ ì°¸ì¡°í•˜ê³  ìˆì–´ ì”¬ê³¼ í•¨ê»˜ ë¡œë“œëœë‹¤.)
+    /// </summary>
+    private Material ResolvePlayerColorMaterial()
+    {
+        if (playerColorMaterial != null) return playerColorMaterial;
+
+        string wanted = GetPlayerColorMaterialName();
+        Material[] loaded = Resources.FindObjectsOfTypeAll<Material>();
+        for (int i = 0; i < loaded.Length; i++)
+        {
+            if (loaded[i] != null && string.Equals(loaded[i].name, wanted, StringComparison.OrdinalIgnoreCase))
+            {
+                playerColorMaterial = loaded[i];
+                return playerColorMaterial;
+            }
+        }
+        return null;
+    }
+
+    /// <summary>
+    /// ì…°ì´ë”ì— ë”°ë¼ ìƒ‰ í”„ë¡œí¼í‹° ì´ë¦„ì´ ë‹¤ë¥¼ ìˆ˜ ìˆì–´ ìˆœì„œëŒ€ë¡œ í™•ì¸í•œë‹¤.
+    /// </summary>
+    private static Color ReadMaterialColor(Material material)
+    {
+        if (material.HasProperty("_Color")) return material.GetColor("_Color");
+        if (material.HasProperty("_BaseColor")) return material.GetColor("_BaseColor");
+        return material.color;
+    }
+
+    #endregion
+
+    public void ChangeToFist()
+    {
+        // í˜„ì¬ íŠ¸ìœˆì´ ì‹¤í–‰ ì¤‘ì´ë©´ ì·¨ì†Œ
+        if (currentTween != null && currentTween.IsActive())
+        {
+            currentTween.Kill(); // ì§„í–‰ ì¤‘ì¸ íŠ¸ìœˆ ì·¨ì†Œ
+        }
+
+        // ì£¼ë¨¹ìœ¼ë¡œ ìŠ¤í”„ë¼ì´íŠ¸ ë³€ê²½
         cursorImage.sprite = fistSprite;
 
-        // 0.3ÃÊ ÈÄ ¼Õ¹Ù´ÚÀ¸·Î ´Ù½Ã º¯°æÇÏ´Â Æ®À© ½ÇÇà
+        // 0.3ì´ˆ í›„ ì†ë°”ë‹¥ìœ¼ë¡œ ë‹¤ì‹œ ë³€ê²½í•˜ëŠ” íŠ¸ìœˆ ì‹¤í–‰
         currentTween = DOVirtual.DelayedCall(0.3f, () =>
         {
             cursorImage.sprite = palmSprite;
@@ -411,23 +484,23 @@ public class LeapMouseCursor : MonoBehaviour
     {
         UpdateCursorState(ActionState.playback);
         IsHandsInitialized = false;
-        lastbtn.unReadyImage.gameObject.SetActive(false); //ÁØºñµÇ¸é²¨ÁÖ±â ¾ÈµÇ¸é Å°±â
+        lastbtn.unReadyImage.gameObject.SetActive(false); //ì¤€ë¹„ë˜ë©´êº¼ì£¼ê¸° ì•ˆë˜ë©´ í‚¤ê¸°
         Debug.Log(lastbtn.ReadyImage.activeSelf);
-        lastbtn. ReadyImage.SetActive(false); //ÁØºñµÇ¸éÄÑÁÖ±â ¾ÈµÇ¸é ²ô±â
+        lastbtn. ReadyImage.SetActive(false); //ì¤€ë¹„ë˜ë©´ì¼œì£¼ê¸° ì•ˆë˜ë©´ ë„ê¸°
         Debug.Log(lastbtn.ReadyImage.activeSelf);
         spawnPos = lastbtn.particlePos;
         for (int i = 0; i < 6; i++)
         {
             if (lastbtn.ReadyImage.activeSelf)
             {
-                lastbtn.ReadyImage.SetActive(false); //ÁØºñµÇ¸éÄÑÁÖ±â ¾ÈµÇ¸é ²ô±â
+                lastbtn.ReadyImage.SetActive(false); //ì¤€ë¹„ë˜ë©´ì¼œì£¼ê¸° ì•ˆë˜ë©´ ë„ê¸°
             }
-            Debug.Log("ÆÄÆ¼Å¬»ı¼º");
-            // ÇÁ¸®ÆÕÀ» ÁöÁ¤µÈ À§Ä¡¿¡ »ı¼º
+            Debug.Log("íŒŒí‹°í´ìƒì„±");
+            // í”„ë¦¬íŒ¹ì„ ì§€ì •ëœ ìœ„ì¹˜ì— ìƒì„±
            GameObject Ob = Instantiate(prefab, spawnPos.position, Quaternion.identity);
             Ob.transform.SetParent(particlePool);
 
-            // 0.5ÃÊ ´ë±â
+            // 0.5ì´ˆ ëŒ€ê¸°
             yield return new WaitForSeconds(0.2f);
         }
             yield return new WaitForSeconds(3f);
