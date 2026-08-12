@@ -1,4 +1,4 @@
-using DG.Tweening;
+ï»¿using DG.Tweening;
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
@@ -15,14 +15,14 @@ public class MoveInCircle : MonoBehaviour
     {
         DOTween.To(() => 0f, angle =>
         {
-            // °¢µµ¸¦ ¶óµğ¾ÈÀ¸·Î º¯È¯
+            // ê°ë„ë¥¼ ë¼ë””ì•ˆìœ¼ë¡œ ë³€í™˜
             float rad = angle * Mathf.Deg2Rad;
-            // ¿øÇü ÁÂÇ¥ °è»ê
+            // ì›í˜• ì¢Œí‘œ ê³„ì‚°
             float x = Mathf.Cos(rad) * radius;
             float y = Mathf.Sin(rad) * radius;
 
-            // ¿ÀºêÁ§Æ® À§Ä¡ ¼³Á¤
+            // ì˜¤ë¸Œì íŠ¸ ìœ„ì¹˜ ì„¤ì •
             transform.position = new Vector3(center.x +x/5, center.y + y, transform.position.z);
-        }, 360f, duration).SetEase(Ease.Linear).SetLoops(-1, LoopType.Restart); // ¹«ÇÑ ·çÇÁ
+        }, 360f, duration).SetEase(Ease.Linear).SetLoops(-1, LoopType.Restart); // ë¬´í•œ ë£¨í”„
     }
 }

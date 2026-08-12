@@ -1,4 +1,4 @@
-using System.Collections;
+ï»¿using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.EventSystems;
@@ -32,7 +32,7 @@ public class LangaugeChanger : MonoBehaviour, IPointerEnterHandler, IPointerExit
             if (timer > 3)
             {
                 ResetTimer();
-                //¾ğ¾îÃ¼ÀÎÁö ¸Ş¼ÒµåÈ£Ãâ
+                //ì–¸ì–´ì²´ì¸ì§€ ë©”ì†Œë“œí˜¸ì¶œ
                 languageManager.ChangeLanguage();
             }
         }

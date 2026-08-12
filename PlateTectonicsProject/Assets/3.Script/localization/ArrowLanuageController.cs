@@ -1,4 +1,4 @@
-using System.Collections;
+ï»¿using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 using TMPro;
@@ -7,7 +7,7 @@ public class ArrowLanuageController : MonoBehaviour
     [SerializeField]
     private LanguageManager languageManager;
     [SerializeField]
-    private TextMeshProUGUI[] tmpText; // Inspector¿¡¼­ ÂüÁ¶ °¡´É
+    private TextMeshProUGUI[] tmpText; // Inspectorì—ì„œ ì°¸ì¡° ê°€ëŠ¥
     string korName;
     string engName;
     Dictionary<string, string> korLanguageDic= new Dictionary<string, string>();
@@ -42,17 +42,17 @@ public class ArrowLanuageController : MonoBehaviour
     }
     private void StartInit()
     {
-        InitDicData("¾ÆÇÁ¸®Ä«ÆÇ", "African Plate");
-        InitDicData("ÅÂÆò¾çÆÇ", "Pacific Plate");
-        InitDicData("ºÏ¾Æ¸Ş¸®Ä«ÆÇ", "North American Plate");
-        InitDicData("ºÏ¾ÆÇÁ¸®Ä«ÆÇ", "North  African Plate");
-        InitDicData("³²¾ÆÇÁ¸®Ä«ÆÇ", "South  African Plate");
-        InitDicData("³ª½ºÄ«ÆÇ", "Nazca Plate");
-        InitDicData("³²¾Æ¸Ş¸®Ä«ÆÇ", "South American Plate");
-        InitDicData("À¯¶ó½Ã¾ÆÆÇ", "Eurasian Plate");
-        InitDicData("ÀÎµµÆÇ", " India Plate");
-        InitDicData("ÇÊ¸®ÇÉÆÇ", "Philippine Plate");
-        InitDicData("English", "ÇÑ±¹¾î");
-        InitDicData("Ã¼ÇèÀÌ °ğ ½ÃÀÛ µË´Ï´Ù.", "The experience will begin soon.");
+        InitDicData("ì•„í”„ë¦¬ì¹´íŒ", "African Plate");
+        InitDicData("íƒœí‰ì–‘íŒ", "Pacific Plate");
+        InitDicData("ë¶ì•„ë©”ë¦¬ì¹´íŒ", "North American Plate");
+        InitDicData("ë¶ì•„í”„ë¦¬ì¹´íŒ", "North  African Plate");
+        InitDicData("ë‚¨ì•„í”„ë¦¬ì¹´íŒ", "South  African Plate");
+        InitDicData("ë‚˜ìŠ¤ì¹´íŒ", "Nazca Plate");
+        InitDicData("ë‚¨ì•„ë©”ë¦¬ì¹´íŒ", "South American Plate");
+        InitDicData("ìœ ë¼ì‹œì•„íŒ", "Eurasian Plate");
+        InitDicData("ì¸ë„íŒ", " India Plate");
+        InitDicData("í•„ë¦¬í•€íŒ", "Philippine Plate");
+        InitDicData("English", "í•œêµ­ì–´");
+        InitDicData("ì²´í—˜ì´ ê³§ ì‹œì‘ ë©ë‹ˆë‹¤.", "The experience will begin soon.");
     } 
 }

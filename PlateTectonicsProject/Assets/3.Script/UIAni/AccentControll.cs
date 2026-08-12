@@ -1,4 +1,4 @@
-using DG.Tweening;
+ï»¿using DG.Tweening;
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
@@ -21,25 +21,25 @@ public class AccentControll : MonoBehaviour
     //private GameObject arrow2;
     private Vector3 originScale;
     private Vector3 targetScale;
-    public Sequence accentSequence; // Sequence¸¦ ÀúÀåÇÒ º¯¼ö
+    public Sequence accentSequence; // Sequenceë¥¼ ì €ì¥í•  ë³€ìˆ˜
 
     private void Awake()
     {
-        //arrow ±âº»Å©±â ÀúÀå
+        //arrow ê¸°ë³¸í¬ê¸° ì €ì¥
         originScale = cir.transform.localScale;
         targetScale = originScale * 2f;
         gameObject.SetActive(false);
     }
     private void OnEnable()
     {
-        //accentPanel Åõ¸í 0 ÃÊ±âÈ­
-        // arrow ¿ø·¡Å©±â·Î ÃÊ±âÈ­
+        //accentPanel íˆ¬ëª… 0 ì´ˆê¸°í™”
+        // arrow ì›ë˜í¬ê¸°ë¡œ ì´ˆê¸°í™”
         accentPanel.DOFade(0f, 0f);
         //cir.transform.localScale = cir.transform.localScale = originScale;
         //PlayAccent();
     }
-    //ÆÇ³Ú ÆäÀÌµåÀÎ ¾Æ¿ô
-    //È­»ìÇ¥ Å©±âÅ°¿ì±â
+    //íŒë„¬ í˜ì´ë“œì¸ ì•„ì›ƒ
+    //í™”ì‚´í‘œ í¬ê¸°í‚¤ìš°ê¸°
     public void PlayAccent()
     {
         gameObject.SetActive(true);
@@ -60,7 +60,7 @@ public class AccentControll : MonoBehaviour
         if (accentSequence != null)
         {
             accentSequence.Kill(false);
-            gameObject.SetActive(false); // ¿øÇÏ´Â µ¿ÀÛ ¼öÇà
+            gameObject.SetActive(false); // ì›í•˜ëŠ” ë™ì‘ ìˆ˜í–‰
         }
     }
     private void CompleteAni()
@@ -70,9 +70,9 @@ public class AccentControll : MonoBehaviour
         //    arrow1.moveTween.Kill();
         //    arrow2.moveTween.Kill();
         //}
-        //Debug.Log("¿ÂÄÄÇÃ¸®Æ®");
+        //Debug.Log("ì˜¨ì»´í”Œë¦¬íŠ¸");
         //gameObject.SetActive(false);
-        //todo È­»ìÇ¥ Acrive ÄÑÁÖ±â
+        //todo í™”ì‚´í‘œ Acrive ì¼œì£¼ê¸°
       
         //plusBtn.SetExplanationUI(true);
         //plusBtn.currentCursor.cursorImage.DOFade(0, 0);

@@ -1,4 +1,4 @@
-using System.Collections;
+ï»¿using System.Collections;
 using System.Collections.Generic;
 using TMPro;
 using UnityEngine;
@@ -6,21 +6,21 @@ using UnityEngine;
 public class TutoTimer : MonoBehaviour
 {
     public TextMeshProUGUI tutoTimer;
-    private float timer = 10f;  // Å¸ÀÌ¸ÓÀÇ ÃÊ±â ½Ã°£ (¿¹: 10ÃÊ)
+    private float timer = 10f;  // íƒ€ì´ë¨¸ì˜ ì´ˆê¸° ì‹œê°„ (ì˜ˆ: 10ì´ˆ)
 
     private void Update()
     {
         if (timer > 0)
         {
-            timer -= Time.deltaTime;  // Time.deltaTimeÀ» »ç¿ëÇÏ¿© 1ÃÊ¾¿ Â÷°¨
+            timer -= Time.deltaTime;  // Time.deltaTimeì„ ì‚¬ìš©í•˜ì—¬ 1ì´ˆì”© ì°¨ê°
         }
         else
         {
-            timer = 0;  // Å¸ÀÌ¸Ó°¡ 0º¸´Ù ÀÛ¾ÆÁöÁö ¾Êµµ·Ï Á¦ÇÑ
+            timer = 0;  // íƒ€ì´ë¨¸ê°€ 0ë³´ë‹¤ ì‘ì•„ì§€ì§€ ì•Šë„ë¡ ì œí•œ
         }
 
-        // ÅØ½ºÆ®·Î Å¸ÀÌ¸Ó °ªÀ» Ç¥½Ã
-        tutoTimer.text = timer.ToString("F0");  // ¼Ò¼öÁ¡ 2ÀÚ¸®±îÁö Ç¥½Ã
+        // í…ìŠ¤íŠ¸ë¡œ íƒ€ì´ë¨¸ ê°’ì„ í‘œì‹œ
+        tutoTimer.text = timer.ToString("F0");  // ì†Œìˆ˜ì  2ìë¦¬ê¹Œì§€ í‘œì‹œ
     }
     public void SetTimer(float time)
     {

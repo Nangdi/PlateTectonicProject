@@ -1,4 +1,4 @@
-using DG.Tweening;
+ï»¿using DG.Tweening;
 using System.Collections;
 using System.Collections.Generic;
 using Unity.VisualScripting;
@@ -52,7 +52,7 @@ public class ExplanationPanel : MonoBehaviour
     private void OnDisable()
     {
       
-        Debug.Log("¾Ç¼¾Æ®È¿°úÁ¦°Å");
+        Debug.Log("ì•…ì„¼íŠ¸íš¨ê³¼ì œê±°");
         btn.accentControl.StopAccent();
         //videoPanel.gameObject.SetActive(false);
         btn.currentCursor.UpdateCursorState(ActionState.Idle);

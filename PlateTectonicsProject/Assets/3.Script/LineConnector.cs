@@ -1,18 +1,18 @@
-using System.Collections;
+ï»¿using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 
 public class LineConnector : MonoBehaviour
 {
-    public RectTransform buttonTransform; // ¹öÆ°ÀÇ Transform
-    public RectTransform panelTransform;  // ÆĞ³ÎÀÇ Transform
+    public RectTransform buttonTransform; // ë²„íŠ¼ì˜ Transform
+    public RectTransform panelTransform;  // íŒ¨ë„ì˜ Transform
     private LineRenderer lineRenderer;
     void Start()
     {
 
-        // LineRenderer ÄÄÆ÷³ÍÆ® °¡Á®¿À±â
+        // LineRenderer ì»´í¬ë„ŒíŠ¸ ê°€ì ¸ì˜¤ê¸°
         lineRenderer = GetComponent<LineRenderer>();
-        lineRenderer.positionCount = 2; // ¼±Àº 2°³ÀÇ Á¡À¸·Î ±¸¼ºµÊ
+        lineRenderer.positionCount = 2; // ì„ ì€ 2ê°œì˜ ì ìœ¼ë¡œ êµ¬ì„±ë¨
 
     }
 
@@ -20,14 +20,14 @@ public class LineConnector : MonoBehaviour
     {
         if (buttonTransform != null && panelTransform != null)
         {
-            // LineRendererÀÇ ½ÃÀÛÁ¡°ú ³¡Á¡À» ¹öÆ°°ú ÆĞ³Î À§Ä¡·Î ¼³Á¤
-            lineRenderer.SetPosition(0, buttonTransform.position); // ½ÃÀÛÁ¡: ¹öÆ°
-            lineRenderer.SetPosition(1, panelTransform.position); // ³¡Á¡: ÆĞ³Î
+            // LineRendererì˜ ì‹œì‘ì ê³¼ ëì ì„ ë²„íŠ¼ê³¼ íŒ¨ë„ ìœ„ì¹˜ë¡œ ì„¤ì •
+            lineRenderer.SetPosition(0, buttonTransform.position); // ì‹œì‘ì : ë²„íŠ¼
+            lineRenderer.SetPosition(1, panelTransform.position); // ëì : íŒ¨ë„
         }
     }
     public void SetLineColor(Color startColor, Color endColor)
     {
-        // ½ÃÀÛ°ú ³¡ »ö»ó ¼³Á¤
+        // ì‹œì‘ê³¼ ë ìƒ‰ìƒ ì„¤ì •
         lineRenderer.startColor = startColor;
         lineRenderer.endColor = endColor;
     }

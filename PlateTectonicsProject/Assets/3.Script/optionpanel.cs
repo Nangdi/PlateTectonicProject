@@ -1,4 +1,4 @@
-using System.Collections;
+ï»¿using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 
@@ -7,12 +7,12 @@ public class optionpanel : MonoBehaviour
     // Start is called before the first frame update
     private void OnEnable()
     {
-        Cursor.visible = true; // ¸¶¿ì½º Ä¿¼­ ¼û±è
-        Cursor.lockState = CursorLockMode.None; // Ä¿¼­¸¦ È­¸é Áß¾Ó¿¡ °íÁ¤
+        Cursor.visible = true; // ë§ˆìš°ìŠ¤ ì»¤ì„œ ìˆ¨ê¹€
+        Cursor.lockState = CursorLockMode.None; // ì»¤ì„œë¥¼ í™”ë©´ ì¤‘ì•™ì— ê³ ì •
     }
     private void OnDisable()
     {
-        Cursor.visible = false; // ¸¶¿ì½º Ä¿¼­ ¼û±è
-        Cursor.lockState = CursorLockMode.Locked; // Ä¿¼­¸¦ È­¸é Áß¾Ó¿¡ °íÁ¤
+        Cursor.visible = false; // ë§ˆìš°ìŠ¤ ì»¤ì„œ ìˆ¨ê¹€
+        Cursor.lockState = CursorLockMode.Locked; // ì»¤ì„œë¥¼ í™”ë©´ ì¤‘ì•™ì— ê³ ì •
     }
 }

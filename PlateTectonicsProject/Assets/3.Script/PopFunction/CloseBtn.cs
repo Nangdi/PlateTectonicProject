@@ -1,4 +1,4 @@
-using DG.Tweening;
+ï»¿using DG.Tweening;
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
@@ -13,7 +13,7 @@ public class CloseBtn : MonoBehaviour, IPointerClickHandler ,IPointerEnterHandle
     public void OnPointerEnter(PointerEventData eventData)
     {
         AudioManager.instance.Play("enterBtn");
-        //¿øÀÌ Ä¿Áö°Ô
+        //ì›ì´ ì»¤ì§€ê²Œ
      
     }
    

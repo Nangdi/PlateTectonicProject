@@ -1,4 +1,4 @@
-using System.Collections;
+ï»¿using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 using DG.Tweening;
@@ -8,16 +8,16 @@ public class AABBCollisionResolve : MonoBehaviour
 {
     public static AABBCollisionResolve Instance;
 
-    public RectTransform rectTransform1; //1P°¡ ¼±ÅÃÇÑ ÆÇ³Ú ÇÒ´ç
-    public RectTransform rectTransform2; //2P°¡ ¼±ÅÃÇÑ ÆÇ³Ú ÇÒ´ç
-    public float pushBackDistance = 10f;  // µÎ °³ÀÇ UI ¿ä¼Ò¸¦ ¼­·Î ¸Ö¾îÁö°Ô ÇÒ °Å¸®
+    public RectTransform rectTransform1; //1Pê°€ ì„ íƒí•œ íŒë„¬ í• ë‹¹
+    public RectTransform rectTransform2; //2Pê°€ ì„ íƒí•œ íŒë„¬ í• ë‹¹
+    public float pushBackDistance = 10f;  // ë‘ ê°œì˜ UI ìš”ì†Œë¥¼ ì„œë¡œ ë©€ì–´ì§€ê²Œ í•  ê±°ë¦¬
     private float overlapX;
     private float overlapY;
     Tween tween;
-    //³»°¡ ÀÛ¾÷ÇÑ ÇØ»óµµ 
+    //ë‚´ê°€ ì‘ì—…í•œ í•´ìƒë„ 
     float referenceWidth = 1920f; 
     float referenceHeight = 1080f;
-    //ÇöÀç Àû¿ëÁßÀÎ ÇØ»óµµ
+    //í˜„ì¬ ì ìš©ì¤‘ì¸ í•´ìƒë„
     float currentWidth = Screen.width;
     float currentHeight = Screen.height;
 
@@ -30,32 +30,32 @@ public class AABBCollisionResolve : MonoBehaviour
     {
         //if (IsAABBCollision(rectTransform1, rectTransform2))
         //{
-        //    Debug.Log("AABB Ãæµ¹ ¹ß»ı!");
+        //    Debug.Log("AABB ì¶©ëŒ ë°œìƒ!");
         //    //ResolveCollision(rectTransform1, rectTransform2);
         //}
     }
 
     bool IsAABBCollision(RectTransform rect1, RectTransform rect2)
     {
-        //µÑÁß ÇÏ³ª¶óµµ ¼±ÅÃµÇÁö ¾Ê¾Ò°Å³ª , µÑÁß ÇÏ³ª¶óµµ active°¡ false ¸é °ãÄ¡Áö ¾ÊÀº°É·Î ÆÇÁ¤ 
+        //ë‘˜ì¤‘ í•˜ë‚˜ë¼ë„ ì„ íƒë˜ì§€ ì•Šì•˜ê±°ë‚˜ , ë‘˜ì¤‘ í•˜ë‚˜ë¼ë„ activeê°€ false ë©´ ê²¹ì¹˜ì§€ ì•Šì€ê±¸ë¡œ íŒì • 
         if ((rect1 == null || rect2 == null) || (!rect1.gameObject.activeSelf || !rect2.gameObject.activeSelf)|| (rect1.gameObject == rect2.gameObject)) return false;
         Rect rect1World = GetWorldRect(rect1);
         Rect rect2World = GetWorldRect(rect2);
-        if (rect1World.max.x < rect2World.min.x || // rect1ÀÇ ¿À¸¥ÂÊÀÌ rect2ÀÇ ¿ŞÂÊº¸´Ù ¿ŞÂÊ¿¡ ÀÖÀ½
-          rect1World.min.x > rect2World.max.x || // rect1ÀÇ ¿ŞÂÊÀÌ rect2ÀÇ ¿À¸¥ÂÊº¸´Ù ¿À¸¥ÂÊ¿¡ ÀÖÀ½
-          rect1World.max.y < rect2World.min.y || // rect1ÀÇ À§ÂÊÀÌ rect2ÀÇ ¾Æ·¡ÂÊº¸´Ù ¾Æ·¡¿¡ ÀÖÀ½
-          rect1World.min.y > rect2World.max.y)   // rect1ÀÇ ¾Æ·¡ÂÊÀÌ rect2ÀÇ À§ÂÊº¸´Ù À§¿¡ ÀÖÀ½
+        if (rect1World.max.x < rect2World.min.x || // rect1ì˜ ì˜¤ë¥¸ìª½ì´ rect2ì˜ ì™¼ìª½ë³´ë‹¤ ì™¼ìª½ì— ìˆìŒ
+          rect1World.min.x > rect2World.max.x || // rect1ì˜ ì™¼ìª½ì´ rect2ì˜ ì˜¤ë¥¸ìª½ë³´ë‹¤ ì˜¤ë¥¸ìª½ì— ìˆìŒ
+          rect1World.max.y < rect2World.min.y || // rect1ì˜ ìœ„ìª½ì´ rect2ì˜ ì•„ë˜ìª½ë³´ë‹¤ ì•„ë˜ì— ìˆìŒ
+          rect1World.min.y > rect2World.max.y)   // rect1ì˜ ì•„ë˜ìª½ì´ rect2ì˜ ìœ„ìª½ë³´ë‹¤ ìœ„ì— ìˆìŒ
         {
             //overlapX = 0;
             //overlapY = 0;
-            Debug.Log("Ãæµ¹¾ÈÇÔ");
-            return false; // Ãæµ¹ÇÏÁö ¾ÊÀ½
+            Debug.Log("ì¶©ëŒì•ˆí•¨");
+            return false; // ì¶©ëŒí•˜ì§€ ì•ŠìŒ
         }
        
-        overlapX = Mathf.Min(rect1World.max.x, rect2World.max.x) - Mathf.Max(rect1World.min.x, rect2World.min.x); // x ±æÀÌ
-        overlapY = Mathf.Min(rect1World.max.y, rect2World.max.y) - Mathf.Max(rect1World.min.y, rect2World.min.y); // y ±æÀÌ
-            Debug.Log("Ãæµ¹ÇÔ");
-        return true; // Ãæµ¹ÇÔ
+        overlapX = Mathf.Min(rect1World.max.x, rect2World.max.x) - Mathf.Max(rect1World.min.x, rect2World.min.x); // x ê¸¸ì´
+        overlapY = Mathf.Min(rect1World.max.y, rect2World.max.y) - Mathf.Max(rect1World.min.y, rect2World.min.y); // y ê¸¸ì´
+            Debug.Log("ì¶©ëŒí•¨");
+        return true; // ì¶©ëŒí•¨
     }
 
     void ResolveCollision(RectTransform rect1, RectTransform rect2)
@@ -63,7 +63,7 @@ public class AABBCollisionResolve : MonoBehaviour
         Vector3 direction = rect1.position - rect2.position;
         direction.Normalize();
 
-        // rect1°ú rect2¸¦ ¼­·Î ¹İ´ë ¹æÇâÀ¸·Î ¹Ğ¾î³¿
+        // rect1ê³¼ rect2ë¥¼ ì„œë¡œ ë°˜ëŒ€ ë°©í–¥ìœ¼ë¡œ ë°€ì–´ëƒ„
         rect1.anchoredPosition += (Vector2)direction * pushBackDistance;
         rect2.anchoredPosition -= (Vector2)direction * pushBackDistance;
     }
@@ -92,12 +92,12 @@ public class AABBCollisionResolve : MonoBehaviour
             int dir;
             if(rectTransform1.position.x - rectTransform2.position.x > 0)
             {
-                //¿À¸¥ÂÊÀ¸·Î ÀÌµ¿
+                //ì˜¤ë¥¸ìª½ìœ¼ë¡œ ì´ë™
                 dir = 1;
             }
             else
             {
-                //¿ŞÂÊÀ¸·Î ÀÌµ¿
+                //ì™¼ìª½ìœ¼ë¡œ ì´ë™
                 dir = -1;
             }
             MovePanel(rectTransform1 , dir);
@@ -108,12 +108,12 @@ public class AABBCollisionResolve : MonoBehaviour
             int dir;
             if (rectTransform2.position.x - rectTransform1.position.x > 0)
             {
-                //¿À¸¥ÂÊÀ¸·Î ÀÌµ¿
+                //ì˜¤ë¥¸ìª½ìœ¼ë¡œ ì´ë™
                 dir = 1;
             }
             else
             {
-                //¿ŞÂÊÀ¸·Î ÀÌµ¿
+                //ì™¼ìª½ìœ¼ë¡œ ì´ë™
                 dir = -1;
             }
             MovePanel(rectTransform2, dir);
@@ -127,19 +127,19 @@ public class AABBCollisionResolve : MonoBehaviour
         //float widthRatio = currentWidth / referenceWidth;
         //float heightRatio = currentHeight / referenceHeight;
         //float scalingFactor = Mathf.Min(widthRatio, heightRatio);
-        //ÇöÀç À§Ä¡¸¦ °¡Á®¿È
+        //í˜„ì¬ ìœ„ì¹˜ë¥¼ ê°€ì ¸ì˜´
         Vector3 currentPos = rectTransform.localPosition;
 
         //float adjustedOverlapX = overlapX * scalingFactor;
-        // xÃà °ªÀ» º¯°æÇÏ°í ³ª¸ÓÁö °ªÀ» ±×´ë·Î À¯Áö
+        // xì¶• ê°’ì„ ë³€ê²½í•˜ê³  ë‚˜ë¨¸ì§€ ê°’ì„ ê·¸ëŒ€ë¡œ ìœ ì§€
         Vector3 targetPos = new Vector3(currentPos.x + dir * overlapX, currentPos.y, currentPos.z);
         tween = rectTransform.DOLocalMove(targetPos, 0.5f).SetEase(Ease.OutQuad);
-        //µÎ¹øÅ¬¸¯ÇßÀ»¶§ ¿òÁ÷ÀÌÁö ¾Ê´Â¹ö±× Ã£¾Æ¾ßÇÔ
+        //ë‘ë²ˆí´ë¦­í–ˆì„ë•Œ ì›€ì§ì´ì§€ ì•ŠëŠ”ë²„ê·¸ ì°¾ì•„ì•¼í•¨
 
     }
     public void CheckOverLab()
     {
-        Debug.Log("Äİ¹éºÒ¸²");
+        Debug.Log("ì½œë°±ë¶ˆë¦¼");
         if (IsAABBCollision(rectTransform1, rectTransform2))
         {
             CarculatePriorities();

@@ -1,4 +1,4 @@
-using System.Collections;
+ï»¿using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 using DG.Tweening;
@@ -38,33 +38,33 @@ public class CollisioEffect : MonoBehaviour
         resultPlate.DOFade(0,0);
         arrowImage.DOFade(1, 0);
 
-        //¾Ö´Ï¸ŞÀÌ¼Ç ÁøÇà Å¸ÀÌ¹ÖÀÌ ¿øÇÏ´Â´ë·Î ÁøÇàÀÌ¾È‰Î
-        //disEable¿¬¼ÓÀ¸·ÎÇÏ¸é ¸Á°¡Áü
+        //ì• ë‹ˆë©”ì´ì…˜ ì§„í–‰ íƒ€ì´ë°ì´ ì›í•˜ëŠ”ëŒ€ë¡œ ì§„í–‰ì´ì•ˆëŒ
+        //disEableì—°ì†ìœ¼ë¡œí•˜ë©´ ë§ê°€ì§
     }
     private void Start()
     {
          
         //sequence.Append(objectA.DOMoveX(objectA.position.x + moveDistance, moveDuration).SetEase(Ease.Linear))
         //       .Join(objectB.DOMoveX(objectB.position.x - moveDistance, moveDuration).SetEase(Ease.Linear))
-        //       .AppendInterval(effectDelay) // 0.5ÃÊÀÇ µô·¹ÀÌ
-        //       .AppendCallback(() => EffectPlay()) // ÀÌÆåÆ® È£Ãâ
-        //       .Append(objectA.DOMoveY(objectA.position.y + 30, moveDuration).SetEase(Ease.OutCirc)) // Ã¹ ¹øÂ° °´Ã¼ À§·Î ÀÌµ¿
-        //       .Join(objectB.DOMoveY(objectB.position.y - 30, moveDuration).SetEase(Ease.OutCirc)) // µÎ ¹øÂ° °´Ã¼ ¾Æ·¡·Î ÀÌµ¿
-        //       .AppendInterval(moveDuration) // ¸ğµç °´Ã¼°¡ ¿òÁ÷ÀÌ´Â µ¿¾È ´ë±â
-        //       .Append(objectA.GetComponent<CanvasGroup>().DOFade(0, fadeDuration)) // Ã¹ ¹øÂ° °´Ã¼ ÆäÀÌµå ¾Æ¿ô
-        //       .Join(objectB.GetComponent<CanvasGroup>().DOFade(0, fadeDuration)) // µÎ ¹øÂ° °´Ã¼ ÆäÀÌµå ¾Æ¿ô
+        //       .AppendInterval(effectDelay) // 0.5ì´ˆì˜ ë”œë ˆì´
+        //       .AppendCallback(() => EffectPlay()) // ì´í™íŠ¸ í˜¸ì¶œ
+        //       .Append(objectA.DOMoveY(objectA.position.y + 30, moveDuration).SetEase(Ease.OutCirc)) // ì²« ë²ˆì§¸ ê°ì²´ ìœ„ë¡œ ì´ë™
+        //       .Join(objectB.DOMoveY(objectB.position.y - 30, moveDuration).SetEase(Ease.OutCirc)) // ë‘ ë²ˆì§¸ ê°ì²´ ì•„ë˜ë¡œ ì´ë™
+        //       .AppendInterval(moveDuration) // ëª¨ë“  ê°ì²´ê°€ ì›€ì§ì´ëŠ” ë™ì•ˆ ëŒ€ê¸°
+        //       .Append(objectA.GetComponent<CanvasGroup>().DOFade(0, fadeDuration)) // ì²« ë²ˆì§¸ ê°ì²´ í˜ì´ë“œ ì•„ì›ƒ
+        //       .Join(objectB.GetComponent<CanvasGroup>().DOFade(0, fadeDuration)) // ë‘ ë²ˆì§¸ ê°ì²´ í˜ì´ë“œ ì•„ì›ƒ
         //       .AppendCallback(() =>
         //       {
-        //           // ÆäÀÌµå ¾Æ¿ôÀÌ ³¡³­ ÈÄ »õ·Î¿î °´Ã¼¸¦ ÆäÀÌµå ÀÎ
-        //           newObjectCanvas.alpha = 0; // ÃÊ±â Åõ¸íµµ ¼³Á¤
-        //           newObjectCanvas.DOFade(1, fadeDuration); // »õ·Î¿î °´Ã¼ ÆäÀÌµå ÀÎ  
+        //           // í˜ì´ë“œ ì•„ì›ƒì´ ëë‚œ í›„ ìƒˆë¡œìš´ ê°ì²´ë¥¼ í˜ì´ë“œ ì¸
+        //           newObjectCanvas.alpha = 0; // ì´ˆê¸° íˆ¬ëª…ë„ ì„¤ì •
+        //           newObjectCanvas.DOFade(1, fadeDuration); // ìƒˆë¡œìš´ ê°ì²´ í˜ì´ë“œ ì¸  
         //       });
 
-        // sequence¿¡ Ãß°¡
+        // sequenceì— ì¶”ê°€
        
-        //ÃÊ±âÈ­ÇÒ°Í
-        //1. Áö°¢ÆÇÀ§Ä¡
-        //2. ¾ËÆÄ°ª
+        //ì´ˆê¸°í™”í• ê²ƒ
+        //1. ì§€ê°íŒìœ„ì¹˜
+        //2. ì•ŒíŒŒê°’
 
     }
     private void Update()
@@ -78,7 +78,7 @@ public class CollisioEffect : MonoBehaviour
     public void EffectPlay()
     {
      
-        Debug.Log("ÀÌÆåÆ®");
+        Debug.Log("ì´í™íŠ¸");
      
     }
     private void OnDisable()
@@ -105,7 +105,7 @@ public class CollisioEffect : MonoBehaviour
                .AppendCallback(() => EffectPlay())
                //.AppendInterval(1f)
                //.Append(upDownMove)
-               .AppendCallback(() => { GetComponent<Image>().DOFade(0, 3); }) // Ã¹ ¹øÂ° °´Ã¼ ÆäÀÌµå ¾Æ¿ô
+               .AppendCallback(() => { GetComponent<Image>().DOFade(0, 3); }) // ì²« ë²ˆì§¸ ê°ì²´ í˜ì´ë“œ ì•„ì›ƒ
                .AppendCallback(() => resultPlate.DOFade(1, 3))
                .AppendCallback(() => arrowImage.DOFade(0,3))
                .AppendInterval(3f)
@@ -115,18 +115,18 @@ public class CollisioEffect : MonoBehaviour
             case PlusButton.HandAction.ZoomIn:
                 sequence
                 .Append(transform.DOMoveX(transform.position.x + ((int)dir * 30), 3))
-                .AppendCallback(() => { GetComponent<Image>().DOFade(0, 3); }) // Ã¹ ¹øÂ° °´Ã¼ ÆäÀÌµå ¾Æ¿ô
+                .AppendCallback(() => { GetComponent<Image>().DOFade(0, 3); }) // ì²« ë²ˆì§¸ ê°ì²´ í˜ì´ë“œ ì•„ì›ƒ
                 .AppendCallback(() => resultPlate.DOFade(1, 3))
                 .AppendCallback(() => arrowImage.DOFade(0, 3))
                 .AppendInterval(3f)
                 .AppendCallback(() => plusButton.PlayVideo());
                 break;
             case PlusButton.HandAction.HandsMoveUpDown:
-                Debug.Log("½Ã¹Ä¿Â");
+                Debug.Log("ì‹œë®¬ì˜¨");
                 sequence
                 .Append(transform.DOMoveX(transform.position.x + ((int)dir *17), 3))
                 .Join(transform.DOMoveY(transform.position.y - ((int)dir * 7), 3))
-                .AppendCallback(() => { GetComponent<Image>().DOFade(0, 3); }) // Ã¹ ¹øÂ° °´Ã¼ ÆäÀÌµå ¾Æ¿ô
+                .AppendCallback(() => { GetComponent<Image>().DOFade(0, 3); }) // ì²« ë²ˆì§¸ ê°ì²´ í˜ì´ë“œ ì•„ì›ƒ
                 .AppendCallback(() => resultPlate.DOFade(1, 3))
                 .AppendCallback(() => arrowImage.DOFade(0, 3))
                 .AppendInterval(3f)

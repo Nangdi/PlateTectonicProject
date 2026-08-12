@@ -1,4 +1,4 @@
-using System;
+ï»¿using System;
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
@@ -59,10 +59,10 @@ public class LanguageManager : MonoBehaviour
     }
     private void ApplyLanguage(Language language)
     {
-        //¹Ù²ÜÀÌ¹ÌÁö °¹¼ö = ÇÑ±¹¾î ½ºÇÁ¶óÀÌÆ® °¹¼ö = ¿µ¾î ½ºÇÁ¶óÀÌÆ® °¹¼ö µ¿ÀÏÇØ¾ßÇÔ ¹İµå½Ã
+        //ë°”ê¿€ì´ë¯¸ì§€ ê°¯ìˆ˜ = í•œêµ­ì–´ ìŠ¤í”„ë¼ì´íŠ¸ ê°¯ìˆ˜ = ì˜ì–´ ìŠ¤í”„ë¼ì´íŠ¸ ê°¯ìˆ˜ ë™ì¼í•´ì•¼í•¨ ë°˜ë“œì‹œ
 
         Sprite[] selectLanguage = language == Language.Korean ? koreanSprites : englishSprites;
-        Debug.Log("¾ğ¾îÃ¼ÀÎÁö");
+        Debug.Log("ì–¸ì–´ì²´ì¸ì§€");
         for (int i = 0; i < images.Length; i++)
         {
             images[i].sprite = selectLanguage[i];

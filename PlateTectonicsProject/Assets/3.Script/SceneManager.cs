@@ -1,4 +1,4 @@
-using Leap;
+ï»¿using Leap;
 using System.Collections;
 using System.Collections.Generic;
 using Unity.VisualScripting;
@@ -84,7 +84,7 @@ public class SceneManager : MonoBehaviour
         }
         if (player1_cursor.actionState ==ActionState.Off && player2_cursor.actionState == ActionState.Off)
         {
-            //´ë±âÈ­¸é Å°±â
+            //ëŒ€ê¸°í™”ë©´ í‚¤ê¸°
             SetActiveStandbyScreen(true);
         }
 
@@ -104,22 +104,22 @@ public class SceneManager : MonoBehaviour
     }
     private IEnumerator ShowTutorialThenDeactivate(LeapMouseCursor player)
     {
-        isTutorialActive = true;  // Æ©Åä¸®¾óÀÌ ½ÇÇà ÁßÀÓÀ» Ç¥½Ã
+        isTutorialActive = true;  // íŠœí† ë¦¬ì–¼ì´ ì‹¤í–‰ ì¤‘ì„ì„ í‘œì‹œ
 
-        // ´ë±â È­¸é ºñÈ°¼ºÈ­
+        // ëŒ€ê¸° í™”ë©´ ë¹„í™œì„±í™”
         SetActiveStandbyScreen(false);
         SetActivePlayer(player);
-        // Æ©Åä¸®¾ó È­¸é È°¼ºÈ­
+        // íŠœí† ë¦¬ì–¼ í™”ë©´ í™œì„±í™”
         tutorialScreen.SetActive(true);
 
-        // 5ÃÊ ´ë±â
+        // 5ì´ˆ ëŒ€ê¸°
         yield return new WaitForSeconds(10f);
 
-        // Æ©Åä¸®¾ó È­¸é ºñÈ°¼ºÈ­
+        // íŠœí† ë¦¬ì–¼ í™”ë©´ ë¹„í™œì„±í™”
         
         tutorialScreen.SetActive(false);
 
-        isTutorialActive = false;  // Æ©Åä¸®¾óÀÌ Á¾·áµÊÀ» Ç¥½Ã
+        isTutorialActive = false;  // íŠœí† ë¦¬ì–¼ì´ ì¢…ë£Œë¨ì„ í‘œì‹œ
     }
 
 }

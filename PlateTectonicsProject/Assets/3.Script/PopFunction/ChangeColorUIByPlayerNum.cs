@@ -1,4 +1,4 @@
-using LeapInternal;
+ï»¿using LeapInternal;
 using System.Collections;
 using System.Collections.Generic;
 using Unity.VisualScripting;
@@ -7,15 +7,15 @@ using UnityEngine.UI;
 
 public class ChangeColorUIByPlayerNum : MonoBehaviour
 {
-    /*  ÇÃ·¹ÀÌ¾î¹øÈ£
-      ÀÌ¸§º° ¹øÈ£ 
-     0 µ¿¾ÆÇÁ¸®Ä« ¿­°î´ë
-     1 È÷¸»¶ó¾ß »ê¸Æ
-     2 ¸¶¸®¾Æ³ª ÇØ±¸
-     3 ÀÏº»ÇØ±¸
-     4 »ê ¾Èµå·¹¾Æ½º ´ÜÃş
-     5 ´ë¼­¾ç Áß¾Ó
-     6 ¾áµ¥½º »ê¸Æ*/
+    /*  í”Œë ˆì´ì–´ë²ˆí˜¸
+      ì´ë¦„ë³„ ë²ˆí˜¸ 
+     0 ë™ì•„í”„ë¦¬ì¹´ ì—´ê³¡ëŒ€
+     1 íˆë§ë¼ì•¼ ì‚°ë§¥
+     2 ë§ˆë¦¬ì•„ë‚˜ í•´êµ¬
+     3 ì¼ë³¸í•´êµ¬
+     4 ì‚° ì•ˆë“œë ˆì•„ìŠ¤ ë‹¨ì¸µ
+     5 ëŒ€ì„œì–‘ ì¤‘ì•™
+     6 ì–€ë°ìŠ¤ ì‚°ë§¥*/
     [SerializeField]
     private Sprite[] platePanel = new Sprite[7]; //0 Player1 , 1 Player2
     [SerializeField]
@@ -73,14 +73,14 @@ public class ChangeColorUIByPlayerNum : MonoBehaviour
     private void ApplyPlayerSettings(int playerNum)
     {
         //transform.position = panelPos[playerNum].position;
-        //¶óÀÎMaterial¹Ù²Ù±â
-        //¼Õ ¸Â´Â »öÀÇ ½ºÇÁ¶óÀÌÆ®·Î ²¸ÁÖ±â
+        //ë¼ì¸Materialë°”ê¾¸ê¸°
+        //ì† ë§ëŠ” ìƒ‰ì˜ ìŠ¤í”„ë¼ì´íŠ¸ë¡œ ê»´ì£¼ê¸°
         for (int i = 0; i < handImages.Length; i++)
         {
             handImages[i].sprite = hands[playerNum];
         }
 
-        //ÆĞ³Îµµ ¹Ù²Ù±â
+        //íŒ¨ë„ë„ ë°”ê¾¸ê¸°
         Window.sprite = Windows[playerNum];
         lineRenderer.material = playerColors[playerNum]; 
        

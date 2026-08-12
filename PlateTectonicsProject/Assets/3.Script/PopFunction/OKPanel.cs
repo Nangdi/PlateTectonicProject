@@ -1,4 +1,4 @@
-using System.Collections;
+ï»¿using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 using DG.Tweening;
@@ -16,10 +16,10 @@ public class OKPanel : MonoBehaviour
     }
       private IEnumerator DeactivateCoroutine()
     {
-        // ÀÏÁ¤ ½Ã°£ ´ë±â
+        // ì¼ì • ì‹œê°„ ëŒ€ê¸°
         yield return new WaitForSeconds(delay);
 
-        // ÀÚ½ÅÀÇ GameObject ºñÈ°¼ºÈ­
+        // ìì‹ ì˜ GameObject ë¹„í™œì„±í™”
         gameObject.SetActive(false);
     }
     private void OnDisable()

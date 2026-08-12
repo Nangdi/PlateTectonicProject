@@ -1,4 +1,4 @@
-using DG.Tweening;
+ï»¿using DG.Tweening;
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
@@ -47,17 +47,17 @@ public class ArrowMove : MonoBehaviour
   
     public void AutoMoveArrow()
     {
-        // Z Ãà È¸Àü °ª °¡Á®¿À±â (EulerAngles·Î Á¢±Ù)
+        // Z ì¶• íšŒì „ ê°’ ê°€ì ¸ì˜¤ê¸° (EulerAnglesë¡œ ì ‘ê·¼)
         float zRotation = transform.eulerAngles.z;
 
-        // Z È¸Àü °ªÀ» ¶óµğ¾ÈÀ¸·Î º¯È¯ (Trig ÇÔ¼ö´Â ¶óµğ¾ÈÀ» »ç¿ë)
+        // Z íšŒì „ ê°’ì„ ë¼ë””ì•ˆìœ¼ë¡œ ë³€í™˜ (Trig í•¨ìˆ˜ëŠ” ë¼ë””ì•ˆì„ ì‚¬ìš©)
         float radians = zRotation * Mathf.Deg2Rad;
 
-        // È­»ìÇ¥°¡ °¡¸®Å°´Â ¹æÇâ °è»ê (´ÜÀ§ º¤ÅÍ)
+        // í™”ì‚´í‘œê°€ ê°€ë¦¬í‚¤ëŠ” ë°©í–¥ ê³„ì‚° (ë‹¨ìœ„ ë²¡í„°)
         Vector3 direction = new Vector3(Mathf.Cos(radians), Mathf.Sin(radians), 0);
         transform.localPosition = originPos;
 
-        // DoLocalMove¸¦ ÅëÇØ ÇØ´ç ¹æÇâÀ¸·Î ÀÌµ¿
+        // DoLocalMoveë¥¼ í†µí•´ í•´ë‹¹ ë°©í–¥ìœ¼ë¡œ ì´ë™
         moveTween = transform.DOLocalMove(transform.localPosition + direction * moveDistance, moveCycle).SetLoops(-1, LoopType.Restart);
 
     }

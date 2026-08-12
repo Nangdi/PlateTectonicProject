@@ -1,4 +1,4 @@
-using System.Collections;
+ï»¿using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 using TMPro;
@@ -7,9 +7,9 @@ using UnityEngine.UI;
 
 public class VideoController : MonoBehaviour
 {
-    public VideoPlayer videoPlayer; // ºñµğ¿À ÇÃ·¹ÀÌ¾î ÂüÁ¶
-    public VideoClip nextVideo; // ´ÙÀ½ ºñµğ¿À Å¬¸³ ÂüÁ¶
-    public VideoClip previusVideo; // ´ÙÀ½ ºñµğ¿À Å¬¸³ ÂüÁ¶
+    public VideoPlayer videoPlayer; // ë¹„ë””ì˜¤ í”Œë ˆì´ì–´ ì°¸ì¡°
+    public VideoClip nextVideo; // ë‹¤ìŒ ë¹„ë””ì˜¤ í´ë¦½ ì°¸ì¡°
+    public VideoClip previusVideo; // ë‹¤ìŒ ë¹„ë””ì˜¤ í´ë¦½ ì°¸ì¡°
     [SerializeField]
     private VideoTimer videoTimer;
     [SerializeField]
@@ -22,7 +22,7 @@ public class VideoController : MonoBehaviour
     void Start()
     {
         changeColorUIByPlayerNum = explanationPanel.GetComponent<ChangeColorUIByPlayerNum>();
-        // ºñµğ¿À°¡ ½ÃÀÛÇÒ ¶§ Á¤Áö
+        // ë¹„ë””ì˜¤ê°€ ì‹œì‘í•  ë•Œ ì •ì§€
         PlayPreviusVideo();
     }
     private void OnEnable()
@@ -33,11 +33,11 @@ public class VideoController : MonoBehaviour
     }
     public void PlayVideo()
     {
-        // ºñµğ¿À Àç»ı
+        // ë¹„ë””ì˜¤ ì¬ìƒ
         videoPlayer.Play();
         videoTimer.isPlay = true;
 
-        // ºñµğ¿À°¡ ³¡³¯ ¶§ È£ÃâµÉ ÀÌº¥Æ® Ãß°¡
+        // ë¹„ë””ì˜¤ê°€ ëë‚  ë•Œ í˜¸ì¶œë  ì´ë²¤íŠ¸ ì¶”ê°€
         videoPlayer.loopPointReached += OnVideoEnd;
     }
 
@@ -50,11 +50,11 @@ public class VideoController : MonoBehaviour
             explanationPanel.gameObject.SetActive(false);
             return;
         }
-        // ºñµğ¿À ³¡³µÀ» ¶§ È£Ãâ
-        videoPlayer.Stop(); // ÇöÀç ºñµğ¿À Á¤Áö
+        // ë¹„ë””ì˜¤ ëë‚¬ì„ ë•Œ í˜¸ì¶œ
+        videoPlayer.Stop(); // í˜„ì¬ ë¹„ë””ì˜¤ ì •ì§€
 
-        //ÄÁÅÙÃ÷ ±³Ã¼
-        //StartCoroutine( PlayNextVideo()); // ´ÙÀ½ ºñµğ¿À Àç»ı
+        //ì»¨í…ì¸  êµì²´
+        //StartCoroutine( PlayNextVideo()); // ë‹¤ìŒ ë¹„ë””ì˜¤ ì¬ìƒ
         //StartCoroutine(PlayNextVideo());
         PlayNextVideo();
     }
@@ -70,18 +70,18 @@ public class VideoController : MonoBehaviour
         rawImage.localScale = new Vector3(2, 2, 2);
         videoTimer.SetTimer(15);
         
-        // ´ÙÀ½ ºñµğ¿À Àç»ı
+        // ë‹¤ìŒ ë¹„ë””ì˜¤ ì¬ìƒ
         videoPlayer.Play();
     }
     private void PlayPreviusVideo()
     {
         videoPlayer.clip = previusVideo;
-        //Å¬¸³ ±æÀÌ¸¦ 12ÃÊ·Î ÅëÀÏÇÏ±âÀ§ÇÑ ½Ä ¹è¼Ó = 1(±âÁ¸¹è¼Ó) / (¸ñÇ¥±æÀÌ / ÇöÀçÅ¬¸³±æÀÌ)
+        //í´ë¦½ ê¸¸ì´ë¥¼ 12ì´ˆë¡œ í†µì¼í•˜ê¸°ìœ„í•œ ì‹ ë°°ì† = 1(ê¸°ì¡´ë°°ì†) / (ëª©í‘œê¸¸ì´ / í˜„ì¬í´ë¦½ê¸¸ì´)
         videoPlayer.playbackSpeed = SetVideoLenght(10);
         rawImage.localScale = new Vector3(3, 3, 3);
         videoTimer.SetTimer(10);
         Debug.Log(videoPlayer.clip.length );
-        // ´ÙÀ½ ºñµğ¿À Àç»ı
+        // ë‹¤ìŒ ë¹„ë””ì˜¤ ì¬ìƒ
         videoPlayer.Pause();
     }
     private void OnDisable()

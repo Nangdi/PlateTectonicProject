@@ -1,4 +1,4 @@
-using DG.Tweening;
+ï»¿using DG.Tweening;
 using Leap;
 using System.Collections;
 using System.Collections.Generic;
@@ -19,23 +19,23 @@ public class PlusButton : MonoBehaviour, IPointerEnterHandler, IPointerExitHandl
         ClickButton
 
     }
-    //Áö°¢¿¡ µû¸¥ »óÈ£ÀÛ¿ë ¹æ¹ı ¼ö·Å = closer ¹ß»ê = Apart
+    //ì§€ê°ì— ë”°ë¥¸ ìƒí˜¸ì‘ìš© ë°©ë²• ìˆ˜ë ´ = closer ë°œì‚° = Apart
     public enum HandAction
     {
-        ZoomOut,     // ¼Õ°ú ¼ÕÀÌ °¡±î¿öÁú ¶§
-        ZoomIn,      // ¼Õ°ú ¼ÕÀÌ ¸Ö¾îÁú ¶§
-        HandsMoveUpDown,    // ¼ÕÀÌ À§¾Æ·¡·Î ¸Ö¾îÁú¶§
+        ZoomOut,     // ì†ê³¼ ì†ì´ ê°€ê¹Œì›Œì§ˆ ë•Œ
+        ZoomIn,      // ì†ê³¼ ì†ì´ ë©€ì–´ì§ˆ ë•Œ
+        HandsMoveUpDown,    // ì†ì´ ìœ„ì•„ë˜ë¡œ ë©€ì–´ì§ˆë•Œ
 
     }
     public enum PlateNum
     {
-        EastAfricanRiftValley,  //  0 µ¿¾ÆÇÁ¸®Ä« ¿­°î´ë
-        HimalayaMountains,      //  1 È÷¸»¶ó¾ß »ê¸Æ
-        MarianaTrench,          //  2 ¸¶¸®¾Æ³ª ÇØ±¸
-        JapanTrench,            //  3 ÀÏº»ÇØ±¸
-        SanAndreasFault,        //  4 »ê ¾Èµå·¹¾Æ½º ´ÜÃş
-        MidAtlanticRidge,       //  5 ´ë¼­¾ç Áß¾Ó
-        AndesMountains,         //  6 ¾áµ¥½º »ê¸Æ
+        EastAfricanRiftValley,  //  0 ë™ì•„í”„ë¦¬ì¹´ ì—´ê³¡ëŒ€
+        HimalayaMountains,      //  1 íˆë§ë¼ì•¼ ì‚°ë§¥
+        MarianaTrench,          //  2 ë§ˆë¦¬ì•„ë‚˜ í•´êµ¬
+        JapanTrench,            //  3 ì¼ë³¸í•´êµ¬
+        SanAndreasFault,        //  4 ì‚° ì•ˆë“œë ˆì•„ìŠ¤ ë‹¨ì¸µ
+        MidAtlanticRidge,       //  5 ëŒ€ì„œì–‘ ì¤‘ì•™
+        AndesMountains,         //  6 ì–€ë°ìŠ¤ ì‚°ë§¥
     }
     public HandAction handAction;
     public ButtonState state;
@@ -109,10 +109,10 @@ public class PlusButton : MonoBehaviour, IPointerEnterHandler, IPointerExitHandl
         }
     }
 
-   //¹öÆ°Å¬¸¯ÇßÀ»¶§ ClickButtonÀ¸·Î º¯°æ
-   //ExitÇÒ¶§ state °¡ ClickButton»óÅÂÀÌ¸é Idle·Î º¯°æÇÏÁö ¾Ê´Â´Ù.
-   //ClickButton »óÅÂÀÎ ¹öÆ°Àº ½Ã¹Ä·¹ÀÌ¼ÇÀÌ ³¡³ª°Å³ª ¿µ»óÀÌ ³¡³ª¸é ¾Ë¾Æ¼­ Idle·Î ¹Ù²ãÁØ´Ù
-   //¿µ»óÀÌ³ª ½Ã¹Ä·¹ÀÌ¼ÇÀ» Àç»ıÇÏÁö ¾Ê¾ÒÀ»¶§? .. °í¹Î
+   //ë²„íŠ¼í´ë¦­í–ˆì„ë•Œ ClickButtonìœ¼ë¡œ ë³€ê²½
+   //Exití• ë•Œ state ê°€ ClickButtonìƒíƒœì´ë©´ Idleë¡œ ë³€ê²½í•˜ì§€ ì•ŠëŠ”ë‹¤.
+   //ClickButton ìƒíƒœì¸ ë²„íŠ¼ì€ ì‹œë®¬ë ˆì´ì…˜ì´ ëë‚˜ê±°ë‚˜ ì˜ìƒì´ ëë‚˜ë©´ ì•Œì•„ì„œ Idleë¡œ ë°”ê¿”ì¤€ë‹¤
+   //ì˜ìƒì´ë‚˜ ì‹œë®¬ë ˆì´ì…˜ì„ ì¬ìƒí•˜ì§€ ì•Šì•˜ì„ë•Œ? .. ê³ ë¯¼
 
     
     public void SetNameUI(bool active)
@@ -132,7 +132,7 @@ public class PlusButton : MonoBehaviour, IPointerEnterHandler, IPointerExitHandl
     {
         state = ButtonState.OntheMouse;
         AudioManager.instance.Play("enterBtn");
-        //¿øÀÌ Ä¿Áö°Ô
+        //ì›ì´ ì»¤ì§€ê²Œ
         accentControl.cir.transform.localScale = new Vector3(1.7f, 1.7f, 1.7f);
     }
 
@@ -147,10 +147,10 @@ public class PlusButton : MonoBehaviour, IPointerEnterHandler, IPointerExitHandl
     {
         if (ExplanationUI.activeSelf || accentControl.gameObject.activeSelf)
         {
-            Debug.Log("ÀÌ¹ÌÈ°¼ºÈ­µÈ ¹öÆ°ÀÔ´Ï´Ù.");
+            Debug.Log("ì´ë¯¸í™œì„±í™”ëœ ë²„íŠ¼ì…ë‹ˆë‹¤.");
             return;
         }
-        Debug.Log("½Ã¹Ä·¹ÀÌ¼Ç ½ÇÇà ¹æ¹ı :  " + handAction);
+        Debug.Log("ì‹œë®¬ë ˆì´ì…˜ ì‹¤í–‰ ë°©ë²• :  " + handAction);
       
 
         currentCursor = eventData.pointerClick.GetComponent<LeapMouseCursor>();
@@ -158,14 +158,14 @@ public class PlusButton : MonoBehaviour, IPointerEnterHandler, IPointerExitHandl
     
         if (currentCursor.lastbtn != this)
         {
-            //±âÁ¸¿¡ º¸´ø ÆĞ³ÎÀÌ ÀÖ´Ù¸é
+            //ê¸°ì¡´ì— ë³´ë˜ íŒ¨ë„ì´ ìˆë‹¤ë©´
             if (currentCursor.lastbtn != null)
             {
-                //±âÁ¸¼³¸íÆĞ³Î ´İ±â
+                //ê¸°ì¡´ì„¤ëª…íŒ¨ë„ ë‹«ê¸°
                 currentCursor.lastbtn.SetExplanationUI(false);
                 currentCursor.lastbtn.accentControl.StopAccent();
             }
-            //¹öÆ°½ºÅ©¸³Æ®¿¡ ¼³¸íÆĞ³Î Active Å°´Â ¸Ş¼Òµå ¸¸µçÈÄ Ãß°¡
+            //ë²„íŠ¼ìŠ¤í¬ë¦½íŠ¸ì— ì„¤ëª…íŒ¨ë„ Active í‚¤ëŠ” ë©”ì†Œë“œ ë§Œë“ í›„ ì¶”ê°€
 
            
         }
@@ -177,12 +177,12 @@ public class PlusButton : MonoBehaviour, IPointerEnterHandler, IPointerExitHandl
 
         currentCursor.lastbtn = this;
         //accentControl.gameObject.SetActive(true);
-        //¿©±â¼­ È­»ìÇ¥ ÄÑÁÖ±â? or ¼³¸íÆÇ³Ú ´İÈú¶§ ÄÑÁÖ±â or µÎ¼ÕÀÌ ¸ğµÎ ÀÎ½ÄµÆÀ»¶§ È­»ìÇ¥ ÄÑÁÖ±â 
+        //ì—¬ê¸°ì„œ í™”ì‚´í‘œ ì¼œì£¼ê¸°? or ì„¤ëª…íŒë„¬ ë‹«íë•Œ ì¼œì£¼ê¸° or ë‘ì†ì´ ëª¨ë‘ ì¸ì‹ëì„ë•Œ í™”ì‚´í‘œ ì¼œì£¼ê¸° 
 
         accentControl.PlayAccent();
         SetExplanationUI(true);
-        // ¼³¸íÆĞ³ÎÅ°´Â ¸Ş¼Òµå => AccentControll¿¡¼­ ani³¡³­ÈÄ ÄÑÁü
-        //ÀÌÀü¹öÆ°ÀÇ players¿¡¼­ ³ª¸¦ Áö¿öÁà¾ßÇÔ
+        // ì„¤ëª…íŒ¨ë„í‚¤ëŠ” ë©”ì†Œë“œ => AccentControllì—ì„œ aniëë‚œí›„ ì¼œì§
+        //ì´ì „ë²„íŠ¼ì˜ playersì—ì„œ ë‚˜ë¥¼ ì§€ì›Œì¤˜ì•¼í•¨
 
 
     }
@@ -197,7 +197,7 @@ public class PlusButton : MonoBehaviour, IPointerEnterHandler, IPointerExitHandl
     
         //currentCursor.cursorImage.DOFade(1, 0);
 
-        ////todo ½Ã¹Ä·¹ÀÌ¼Ç ½ÇÇà½Ã È­»ìÇ¥¾ø¾Ö±â
+        ////todo ì‹œë®¬ë ˆì´ì…˜ ì‹¤í–‰ì‹œ í™”ì‚´í‘œì—†ì• ê¸°
         //for (int i = 0; i < effects.Count; i++)
         //{
         //    effects[i].PlaySimulator();
@@ -214,8 +214,8 @@ public class PlusButton : MonoBehaviour, IPointerEnterHandler, IPointerExitHandl
     public void ReadySimulrator(bool _isReady)
     {
         //if (arrowHand.activeSelf == _isReady) return;
-        unReadyImage.gameObject.SetActive(!_isReady); //ÁØºñµÇ¸é²¨ÁÖ±â ¾ÈµÇ¸é Å°±â
-        ReadyImage.SetActive(_isReady); //ÁØºñµÇ¸éÄÑÁÖ±â ¾ÈµÇ¸é ²ô±â
+        unReadyImage.gameObject.SetActive(!_isReady); //ì¤€ë¹„ë˜ë©´êº¼ì£¼ê¸° ì•ˆë˜ë©´ í‚¤ê¸°
+        ReadyImage.SetActive(_isReady); //ì¤€ë¹„ë˜ë©´ì¼œì£¼ê¸° ì•ˆë˜ë©´ ë„ê¸°
         videoRoot.SetActive(_isReady);
 
 

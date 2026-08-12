@@ -1,31 +1,31 @@
-using System.Collections;
+ï»¿using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 
 public class AudioManager : MonoBehaviour
 {
-    public static AudioManager instance; // ½Ì±ÛÅæ ÆĞÅÏÀ¸·Î °ü¸®
+    public static AudioManager instance; // ì‹±ê¸€í†¤ íŒ¨í„´ìœ¼ë¡œ ê´€ë¦¬
 
     [System.Serializable]
     public class Sound
     {
-        public string name; // »ç¿îµå ÀÌ¸§
-        public AudioClip clip; // ¿Àµğ¿À Å¬¸³
-        public float volume = 1f; // º¼·ı (±âº»°ª: 1)
-        public float pitch = 1f; // ÇÇÄ¡ (±âº»°ª: 1)
-        public bool loop; // ¹İº¹ ¿©ºÎ
+        public string name; // ì‚¬ìš´ë“œ ì´ë¦„
+        public AudioClip clip; // ì˜¤ë””ì˜¤ í´ë¦½
+        public float volume = 1f; // ë³¼ë¥¨ (ê¸°ë³¸ê°’: 1)
+        public float pitch = 1f; // í”¼ì¹˜ (ê¸°ë³¸ê°’: 1)
+        public bool loop; // ë°˜ë³µ ì—¬ë¶€
     }
 
-    public Sound[] sounds; // »ç¿îµå ¹è¿­
+    public Sound[] sounds; // ì‚¬ìš´ë“œ ë°°ì—´
     private Dictionary<string, AudioSource> soundDictionary = new Dictionary<string, AudioSource>();
 
     void Awake()
     {
-        // ½Ì±ÛÅæ ¼³Á¤
+        // ì‹±ê¸€í†¤ ì„¤ì •
         if (instance == null)
         {
             instance = this;
-            DontDestroyOnLoad(gameObject); // ´Ù¸¥ ¾À¿¡¼­µµ À¯Áö
+            DontDestroyOnLoad(gameObject); // ë‹¤ë¥¸ ì”¬ì—ì„œë„ ìœ ì§€
         }
         else
         {
@@ -33,7 +33,7 @@ public class AudioManager : MonoBehaviour
             return;
         }
 
-        // ¿Àµğ¿À ¼Ò½º ÃÊ±âÈ­
+        // ì˜¤ë””ì˜¤ ì†ŒìŠ¤ ì´ˆê¸°í™”
         foreach (Sound sound in sounds)
         {
             AudioSource source = gameObject.AddComponent<AudioSource>();
@@ -47,10 +47,10 @@ public class AudioManager : MonoBehaviour
     }
     public void SetGlobalVolume(float volume)
     {
-        // volumeÀÌ 0.0¿¡¼­ 1.0 »çÀÌÀÇ °ªÀÎÁö È®ÀÎ
+        // volumeì´ 0.0ì—ì„œ 1.0 ì‚¬ì´ì˜ ê°’ì¸ì§€ í™•ì¸
         AudioListener.volume = Mathf.Clamp(volume, 0f, 1f);
     }
-    // Æ¯Á¤ »ç¿îµå Àç»ı
+    // íŠ¹ì • ì‚¬ìš´ë“œ ì¬ìƒ
     public void Play(string soundName)
     {
         if (soundDictionary.ContainsKey(soundName))
@@ -60,11 +60,11 @@ public class AudioManager : MonoBehaviour
         }
         else
         {
-            Debug.LogWarning($"»ç¿îµå {soundName}À»(¸¦) Ã£À» ¼ö ¾ø½À´Ï´Ù!");
+            Debug.LogWarning($"ì‚¬ìš´ë“œ {soundName}ì„(ë¥¼) ì°¾ì„ ìˆ˜ ì—†ìŠµë‹ˆë‹¤!");
         }
     }
 
-    // Æ¯Á¤ »ç¿îµå Á¤Áö
+    // íŠ¹ì • ì‚¬ìš´ë“œ ì •ì§€
     public void Stop(string soundName)
     {
         if (soundDictionary.ContainsKey(soundName))
@@ -73,11 +73,11 @@ public class AudioManager : MonoBehaviour
         }
         else
         {
-            Debug.LogWarning($"»ç¿îµå {soundName}À»(¸¦) Ã£À» ¼ö ¾ø½À´Ï´Ù!");
+            Debug.LogWarning($"ì‚¬ìš´ë“œ {soundName}ì„(ë¥¼) ì°¾ì„ ìˆ˜ ì—†ìŠµë‹ˆë‹¤!");
         }
     }
 
-    // BGM ¶Ç´Â È¿°úÀ½ º¼·ı º¯°æ
+    // BGM ë˜ëŠ” íš¨ê³¼ìŒ ë³¼ë¥¨ ë³€ê²½
     public void SetVolume(string soundName, float volume)
     {
         if (soundDictionary.ContainsKey(soundName))
@@ -86,19 +86,19 @@ public class AudioManager : MonoBehaviour
         }
         else
         {
-            Debug.LogWarning($"»ç¿îµå {soundName}À»(¸¦) Ã£À» ¼ö ¾ø½À´Ï´Ù!");
+            Debug.LogWarning($"ì‚¬ìš´ë“œ {soundName}ì„(ë¥¼) ì°¾ì„ ìˆ˜ ì—†ìŠµë‹ˆë‹¤!");
         }
     }
     public GameObject PlaySound(string soundName , float time)
     {
         AudioClip clip = soundDictionary[soundName].clip;
-        // »õ·Î¿î GameObject »ı¼º
+        // ìƒˆë¡œìš´ GameObject ìƒì„±
         GameObject audioObject = new GameObject("AudioSource");
         AudioSource audioSource = audioObject.AddComponent<AudioSource>();
         audioSource.clip = clip;
         audioSource.Play();
         StartCoroutine(FadeOut(audioSource, time));
-        // »ç¿îµå°¡ Àç»ıµÈ ÈÄ ¿ÀºêÁ§Æ®¸¦ Á¦°Å (»ç¿îµå°¡ ³¡³­ ÈÄ)
+        // ì‚¬ìš´ë“œê°€ ì¬ìƒëœ í›„ ì˜¤ë¸Œì íŠ¸ë¥¼ ì œê±° (ì‚¬ìš´ë“œê°€ ëë‚œ í›„)
         Destroy(audioObject, time);
         return audioObject;
     }
@@ -109,13 +109,13 @@ public class AudioManager : MonoBehaviour
         for (float t = 0; t < fadeTime; t += Time.deltaTime)
         {
             audioSource.volume = Mathf.Lerp(startVolume, 0, t / fadeTime);
-            yield return null; // ´ÙÀ½ ÇÁ·¹ÀÓ±îÁö ´ë±â
+            yield return null; // ë‹¤ìŒ í”„ë ˆì„ê¹Œì§€ ëŒ€ê¸°
         }
         if (audioSource == null)
         {
-            yield break; // ÄÚ·çÆ¾ Á¾·á
+            yield break; // ì½”ë£¨í‹´ ì¢…ë£Œ
         }
-        audioSource.volume = 0; // ÃÖÁ¾ÀûÀ¸·Î º¼·ıÀ» 0À¸·Î ¼³Á¤
-        audioSource.Stop(); // »ç¿îµå Á¤Áö
+        audioSource.volume = 0; // ìµœì¢…ì ìœ¼ë¡œ ë³¼ë¥¨ì„ 0ìœ¼ë¡œ ì„¤ì •
+        audioSource.Stop(); // ì‚¬ìš´ë“œ ì •ì§€
     }
 }

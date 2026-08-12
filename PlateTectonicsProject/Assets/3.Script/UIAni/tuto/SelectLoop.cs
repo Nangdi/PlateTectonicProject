@@ -1,4 +1,4 @@
-using System.Collections;
+ï»¿using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.UI;
@@ -14,8 +14,8 @@ public class SelectLoop : MonoBehaviour
     private void Start()
     {
         hand= GetComponent<Image>(); 
-        currentSprite = palmHand;  // ½ÃÀÛ ½ºÇÁ¶óÀÌÆ® ¼³Á¤
-        nextSprite = firstHand;      // ´ÙÀ½ ½ºÇÁ¶óÀÌÆ® ¼³Á¤
+        currentSprite = palmHand;  // ì‹œì‘ ìŠ¤í”„ë¼ì´íŠ¸ ì„¤ì •
+        nextSprite = firstHand;      // ë‹¤ìŒ ìŠ¤í”„ë¼ì´íŠ¸ ì„¤ì •
     }
     private void Update()
     {
@@ -23,12 +23,12 @@ public class SelectLoop : MonoBehaviour
         if(time > 1.5f)
         {
             time = 0;
-            // ½ºÇÁ¶óÀÌÆ® ±³Ã¼
+            // ìŠ¤í”„ë¼ì´íŠ¸ êµì²´
             Sprite tempSprite = currentSprite;
             currentSprite = nextSprite;
             nextSprite = tempSprite;
 
-            hand.sprite = currentSprite;  // ÇöÀç ½ºÇÁ¶óÀÌÆ® Àû¿ë
+            hand.sprite = currentSprite;  // í˜„ì¬ ìŠ¤í”„ë¼ì´íŠ¸ ì ìš©
 
         }
     }
