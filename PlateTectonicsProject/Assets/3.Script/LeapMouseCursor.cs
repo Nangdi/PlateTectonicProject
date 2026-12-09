@@ -2,14 +2,12 @@
 using System.Collections.Generic;
 using UnityEngine;
 using System.Runtime.InteropServices;
-using Leap;
 using UnityEngine.Events;
 using UnityEngine.InputSystem;
 using System;
 using TMPro;
 using UnityEngine.EventSystems;
 using UnityEngine.UI;
-using LeapInternal;
 using UnityEngine.InputSystem.Controls;
 using DG.Tweening;
 using System.Runtime.CompilerServices; //import
@@ -28,11 +26,19 @@ public enum PlayerNum
 }
 
 
+// 플레이어 커서. Gemini 버전: 손 입력을 Leap Motion 대신 Orbbec Gemini 2(GeminiHandTracker)에서 받는다.
+// 씬과 다른 스크립트(SceneManager, Option, PlusButton, GuidePanel)가 이 이름을 참조해서 클래스 이름은 그대로 둔다.
+//  - 커서 좌우 = 손의 좌우 위치, 커서 위아래 = 손 높이(카메라에서의 거리). 손 떨림은 One Euro 필터로 거른다.
+//  - 클릭 = 편 손에서 주먹으로 바뀔 때 (예전에는 씬의 Leap HandPoseDetector "Select" 포즈가 SimulateMouseClick 을 불렀다)
+//  - 두 손 동작(수렴/발산/위아래)은 예전 Leap 기준값(m)을 그대로 쓴다. Gemini 손바닥 위치도 같은 축의 m 단위.
 public class LeapMouseCursor : MonoBehaviour
 {
 
 
-    public LeapServiceProvider leapServiceProvider;
+    [Tooltip("이 플레이어의 Gemini 2 손 인식 (Leap 의 LeapServiceProvider 를 대신함)")]
+    public GeminiHandTracker handTracker;
+    [Tooltip("주먹이 이 시간 이상 이어져야 클릭으로 본다 (순간 오인식 무시)")]
+    public float fistHoldSeconds = 0.12f;
     public float OffTime =30f; //손이 인식되지않을때 OFF되기까지의 시간
     public float timer; //손이 인식되지 않을때의 타이머
     public ActionState actionState; //현재 플레이어의 상태
@@ -79,6 +85,24 @@ public class LeapMouseCursor : MonoBehaviour
     private float checkInterval = 0.1f;      // 매 0.1초마다 동작을 체크
     private float lastCheckTime = 0f;        // 마지막으로 체크한 시간
     private float motiondistance;
+
+    // 주먹 클릭 상태
+    private float fistTimer;
+    private bool fistClicked;
+    private readonly OneEuroFilter2 cursorFilter = new OneEuroFilter2();
+    private readonly OneEuroFilter1 depthFilter = new OneEuroFilter1();
+    // 멈춤 범위(데드존)를 적용한 뒤의 커서 위치
+    private Vector2 stickyPosition;
+    private bool hasSticky;
+
+    // 두 손 동작 기준 거리 (m). 설정(gameData.json / ESC 설정창 Gemini 칸)의 cm 값을 쓴다.
+    // 설정 매니저가 없으면 예전처럼 motionSensitivity 로 계산한다.
+    private float HandsCloseM => DeviceSettingManager.instance != null ? DeviceSettingManager.instance.jsondata.handsCloseCm / 100f : 0.05f + 0.15f * motionSensitivity;
+    private float HandsFarM => DeviceSettingManager.instance != null ? DeviceSettingManager.instance.jsondata.handsFarCm / 100f : 0.2f + 0.3f * motionSensitivity;
+    private float HandsUpDownM => DeviceSettingManager.instance != null ? DeviceSettingManager.instance.jsondata.handsUpDownCm / 100f : 0.1f + 0.2f * motionSensitivity;
+
+    /// <summary>지금 인식된 손 개수 (SceneManager 가 손이 들어왔는지 볼 때 쓴다).</summary>
+    public int HandCount => handTracker != null && handTracker.IsConnected ? handTracker.HandCount : 0;
     void Start()
     {
 
@@ -99,37 +123,45 @@ public class LeapMouseCursor : MonoBehaviour
     private void OnEnable()
     {
         timer = 0f;
+        fistTimer = 0f;
+        fistClicked = false;
+        isTrigger = false;
+        cursorFilter.Reset();
+        depthFilter.Reset();
+        hasSticky = false;
     }
 
     void Update()
     {
-        // Leap Motion에서 프레임 데이터를 가져옴
-        Frame frame = leapServiceProvider.CurrentFrame;
+        // Gemini 2 에서 손 목록을 가져옴 (화면 왼쪽 손부터 정렬됨)
+        IReadOnlyList<GeminiHand> hands = handTracker != null && handTracker.IsConnected ? handTracker.Hands : null;
+        int handCount = hands != null ? hands.Count : 0;
         // 손이 감지되었는지 확인
-        if (frame.Hands.Count > 0)
+        if (handCount > 0)
         {
             //손이감지됐을때 타이머 초기화
             timer = 0f;
-            //오른손 우선추적
-            Hand hand = frame.Hands.Count > 1 ? frame.Hands[1] : frame.Hands[0];
+            //오른손 우선추적 (두 손이면 화면 오른쪽 손)
+            GeminiHand hand = handCount > 1 ? hands[1] : hands[0];
             //손위치와 게임씬의 mouseObject 매핑
             MapHandToCursor(hand);
             RaycastUI(hand);
+            UpdateFistClick(hand);
            
             //버튼을 클릭하고 손두개가 인식되어 있을때
-            if(actionState == ActionState.Select && frame.Hands.Count == 2)
+            if(actionState == ActionState.Select && handCount == 2)
             {
 
                 if (IsHandsInitialized)
                 {
-                    StandbySimulation(hand, frame);
+                    StandbySimulation(hand, hands);
                 }
                 else
                 {
                     if (!isTrigger)
                     {
                         isTrigger = true;
-                        StartCoroutine(InitializeHands(frame.Hands[0], frame.Hands[1]));
+                        StartCoroutine(InitializeHands());
                     }
                 }
             }
@@ -146,6 +178,11 @@ public class LeapMouseCursor : MonoBehaviour
         }
         else
         {
+            fistTimer = 0f;
+            fistClicked = false;
+            cursorFilter.Reset();
+        depthFilter.Reset();
+        hasSticky = false;
             //손이감지되지 않을시 일정시간이 흐른후 state를 Off로 바꿔서 모든 요소를 초기화한다.
             //켜놓은 패널 , 플레이어 가이드멘트 , 
             //인식됐을때 timer 초기화와 Active가 꺼졌을때 켜줄 Manager를 새로 만들어야 할거같음
@@ -185,24 +222,77 @@ public class LeapMouseCursor : MonoBehaviour
         return tempVector3;
 
     }
-    private void MapHandToCursor(Hand hand)
+    // 손 위치 → 커서 위치. 설정창 값의 뜻은 Leap 버전과 같게 맞췄다.
+    //  - mouseSpeed (0~1): 클수록 손을 조금만 움직여도 커서가 많이 움직임
+    //  - handHeight (0~1): 클수록 손을 낮게 들어도 커서가 화면 가운데에 옴 (가운데 높이 = 400 - 400 x handHeight mm)
+    //  - handStability (0~1): 클수록 커서 떨림을 강하게 거름 (대신 천천히 움직일 때 약간 늦음)
+    // 떨림 보정 (ESC 설정창 Gemini 칸, gameData.json):
+    //  - cursorHeightSmoothing: 손 높이(깊이) 값을 먼저 따로 거른다. 깊이는 손을 가만히 둬도 몇 mm 씩 흔들려 위아래 떨림의 주 원인이다.
+    //  - cursorFastResponse: One Euro 필터의 beta. 높으면 흔들림까지 "움직임"으로 보고 덜 거르므로, 멈춰 있을 때 떨리면 낮춘다.
+    //  - cursorDeadzonePercent: 커서가 이 범위 안에서만 흔들리면 그 자리에 둔다. 넘어서면 그만큼만 따라간다.
+    private void MapHandToCursor(GeminiHand hand)
     {
-        Vector3 handPosition = hand.PalmPosition;
-        float motionSpeed = (10000 + (20000 * mouseSpeed));
-        int mouseX = (int)Mathf.Clamp(handPosition.x * motionSpeed, -Screen.width / 2, Screen.width / 2);
-        int mouseY = (int)Mathf.Clamp((handPosition.y - (0.5f - handHeight)) * motionSpeed, -Screen.height / 2, Screen.height / 2);
-        //Debug.Log("mouse" + mouseX + ", " + mouseY);
-        //Debug.Log("handPositon : " + handPosition);
+        JsonData data = DeviceSettingManager.instance != null ? DeviceSettingManager.instance.jsondata : null;
+        float heightSmoothing = data != null ? data.cursorHeightSmoothing : 0.5f;
+        float fastResponse = data != null ? data.cursorFastResponse : 0.3f;
+        float deadzonePercent = data != null ? data.cursorDeadzonePercent : 0.6f;
+        float dt = Time.unscaledDeltaTime;
 
-        //마우스 손떨림때문에 Lerp 사용
-        cursorRect.anchoredPosition = Vector2.Lerp(
-         cursorRect.anchoredPosition, // 현재 위치
-         UpdateCursorPosition(mouseX, mouseY), // 목표 위치
-         Time.deltaTime * (3 - (handStability * 2))   // 보간 속도
-         );
+        // 커서가 움직일 수 있는 범위 = 커서가 놓인 부모(캔버스) 크기
+        // (예전 Leap 코드는 Screen.width 를 썼는데, 캔버스 기준 해상도와 모니터 해상도가 다르면 일부만 움직였다)
+        RectTransform area = cursorRect.parent as RectTransform;
+        Vector2 size = area != null ? area.rect.size : new Vector2(Screen.width, Screen.height);
+
+        // 좌우: 카메라 화면 좌우(0~1)를 가운데 기준으로 키운다
+        float gainX = 0.8f + 1.2f * mouseSpeed;
+        float mouseX = Mathf.Clamp((hand.viewport.x - 0.5f) * gainX * size.x, -size.x / 2f, size.x / 2f);
+
+        // 위아래: 손 높이(mm). 거리를 못 읽은 프레임이면 위아래는 지금 자리를 유지한다
+        float mouseY = hasSticky ? stickyPosition.y : cursorRect.anchoredPosition.y;
+        if (hand.depthMm > 0f)
+        {
+            float depth = depthFilter.Filter(hand.depthMm, dt, Mathf.Lerp(3f, 0.3f, heightSmoothing), 0.003f);
+            float centerMm = Mathf.Max(100f, 400f - 400f * handHeight);
+            float halfRangeMm = 250f - 150f * mouseSpeed;
+            mouseY = Mathf.Clamp((depth - centerMm) / halfRangeMm * (size.y / 2f), -size.y / 2f, size.y / 2f);
+        }
+
+        //마우스 손떨림때문에 One Euro 필터 사용 (멈춰 있으면 강하게, 빨리 움직이면 약하게 거름)
+        // beta 는 화면 크기에 비례하는 속도에 곱해지므로 캔버스 폭으로 나눠 해상도와 상관없게 한다
+        float minCutoff = Mathf.Lerp(2f, 0.2f, handStability);
+        float beta = Mathf.Lerp(0.5f, 20f, fastResponse) / Mathf.Max(1f, size.x);
+        Vector2 filtered = cursorFilter.Filter(UpdateCursorPosition(mouseX, mouseY), dt, minCutoff, beta);
+
+        // 멈춤 범위: 작은 흔들림은 무시하고, 범위를 넘으면 넘은 만큼만 따라간다
+        float deadzone = size.x * deadzonePercent / 100f;
+        if (!hasSticky) { stickyPosition = filtered; hasSticky = true; }
+        Vector2 diff = filtered - stickyPosition;
+        if (diff.magnitude > deadzone) stickyPosition = filtered - diff.normalized * deadzone;
+        cursorRect.anchoredPosition = stickyPosition;
     }
 
-    private void RaycastUI(Hand hand)
+    // 편 손 → 주먹으로 바뀐 뒤 fistHoldSeconds 이어지면 한 번 클릭 (주먹을 풀어야 다시 클릭).
+    // Leap 버전에서 HandPoseDetector(Select 포즈)가 부르던 SimulateMouseClick + ChangeToFist 를 그대로 부른다.
+    private void UpdateFistClick(GeminiHand hand)
+    {
+        if (hand.isFist)
+        {
+            fistTimer += Time.unscaledDeltaTime;
+            if (!fistClicked && fistTimer >= fistHoldSeconds)
+            {
+                fistClicked = true;
+                SimulateMouseClick();
+                ChangeToFist();
+            }
+        }
+        else
+        {
+            fistTimer = 0f;
+            fistClicked = false;
+        }
+    }
+
+    private void RaycastUI(GeminiHand hand)
     {
 
         // Raycast를 위한 데이터 준비
@@ -301,15 +391,17 @@ public class LeapMouseCursor : MonoBehaviour
 
         }
     }
-    public void StandbySimulation(Hand hand, Frame frame)
+    public void StandbySimulation(GeminiHand hand, IReadOnlyList<GeminiHand> hands)
     {
         // 두 손을 가져옴
-        Hand leftHand = frame.Hands[0];
-        Hand rightHand = hand;
+        GeminiHand leftHand = hands[0];
+        GeminiHand rightHand = hand;
+        // 손 거리를 못 읽은 프레임은 건너뛴다 (높이 0 으로 계산되면 잘못 동작함)
+        if (leftHand.depthMm <= 0f || rightHand.depthMm <= 0f) return;
 
-        // 두 손바닥의 위치
-        Vector3 leftHandPosition = leftHand.PalmPosition;
-        Vector3 rightHandPosition = rightHand.PalmPosition;
+        // 두 손바닥의 위치 (m, Leap 과 같은 축)
+        Vector3 leftHandPosition = leftHand.palmPosition;
+        Vector3 rightHandPosition = rightHand.palmPosition;
 
         // 두 손 사이의 거리 계산
         float currentDistance = Vector3.Distance(leftHandPosition, rightHandPosition);  // ZoomIn/ZoomOut
@@ -334,25 +426,25 @@ public class LeapMouseCursor : MonoBehaviour
             switch (lastbtn.handAction)
             {
                 case PlusButton.HandAction.ZoomOut: // 손이 가까워질 때 : 수렴
-                    if (currentDistance < 0.05f +((0.2f-0.05f) * motionSensitivity)) // .15
+                    if (currentDistance < HandsCloseM)
                     {
-                        Debug.Log("수렴형 경계 : 손이 가까워짐");
+                        Debug.Log($"수렴형 경계 : 손이 가까워짐 ({currentDistance * 100f:0}cm < {HandsCloseM * 100f:0}cm)");
                         SimulationPlay();
                         cumulativeDistance = 0f;  // 누적 거리 초기화
                     }
                     break;
 
                 case PlusButton.HandAction.ZoomIn: // 손이 멀어질 때 : 발산 0.45
-                    if (currentDistance > 0.2+((0.5f-0.2f) *motionSensitivity) )
+                    if (currentDistance > HandsFarM)
                     {
-                        Debug.Log("발산형 경계 : 손이 멀어짐");
+                        Debug.Log($"발산형 경계 : 손이 멀어짐 ({currentDistance * 100f:0}cm > {HandsFarM * 100f:0}cm)");
                         SimulationPlay();
                         cumulativeDistance = 0f;  // 누적 거리 초기화
                     }
                     break;
 
                 case PlusButton.HandAction.HandsMoveUpDown:  // 손이 위아래로 멀어질 때 : 보존
-                    if ((currentZDistance > 0.1+ ((0.3-0.1)*motionSensitivity)) || (currentYDistance > 0.1 + ((0.3 - 0.1) * motionSensitivity)))
+                    if (currentZDistance > HandsUpDownM || currentYDistance > HandsUpDownM)
                     {
                         Debug.Log("보존형 경계 : 손이 위아래로 멀어짐 : " + (currentZDistance - previousYDistance));
                         SimulationPlay();
@@ -373,13 +465,20 @@ public class LeapMouseCursor : MonoBehaviour
         //gudie.UpdateGuideText();
     }
 
-    IEnumerator InitializeHands(Hand leftHand, Hand rightHand)
+    IEnumerator InitializeHands()
     {
         yield return new WaitForSeconds(waitTime);  // 1초 대기
 
+        // 유예 시간 뒤에도 두 손이 있어야 시작한다
+        if (handTracker == null || handTracker.HandCount < 2 || actionState != ActionState.Select)
+        {
+            isTrigger = false;
+            yield break;
+        }
+
         // 두 손의 첫 번째 거리 계산 (유예 시간 후)
-        Vector3 leftHandPosition = leftHand.PalmPosition;
-        Vector3 rightHandPosition = rightHand.PalmPosition;
+        Vector3 leftHandPosition = handTracker.Hands[0].palmPosition;
+        Vector3 rightHandPosition = handTracker.Hands[1].palmPosition;
         previousDistance = Vector3.Distance(leftHandPosition, rightHandPosition);
         previousYDistance = Mathf.Abs(leftHandPosition.z - rightHandPosition.z);
         IsHandsInitialized = true;
@@ -476,6 +575,56 @@ public class LeapMouseCursor : MonoBehaviour
             cursorImage.sprite = palmSprite;
         });
     }
+    // One Euro 필터 (Casiez 2012). 손이 멈춰 있으면 강하게, 빨리 움직이면 약하게 걸러 떨림과 늦음을 함께 줄인다.
+    private sealed class OneEuroFilter2
+    {
+        private bool has;
+        private Vector2 x, dx;
+
+        public void Reset() { has = false; }
+
+        public Vector2 Filter(Vector2 value, float dt, float minCutoff, float beta)
+        {
+            if (!has || dt <= 0f) { has = true; x = value; dx = Vector2.zero; return x; }
+            Vector2 rawDx = (value - x) / dt;
+            dx = Vector2.Lerp(dx, rawDx, Alpha(1f, dt));
+            float cutoff = minCutoff + beta * dx.magnitude;
+            x = Vector2.Lerp(x, value, Alpha(cutoff, dt));
+            return x;
+        }
+
+        private static float Alpha(float cutoff, float dt)
+        {
+            float tau = 1f / (2f * Mathf.PI * cutoff);
+            return 1f / (1f + tau / dt);
+        }
+    }
+
+    // 1차원 One Euro 필터 (손 높이 깊이 값용)
+    private sealed class OneEuroFilter1
+    {
+        private bool has;
+        private float x, dx;
+
+        public void Reset() { has = false; }
+
+        public float Filter(float value, float dt, float minCutoff, float beta)
+        {
+            if (!has || dt <= 0f) { has = true; x = value; dx = 0f; return x; }
+            float rawDx = (value - x) / dt;
+            dx = Mathf.Lerp(dx, rawDx, Alpha(1f, dt));
+            float cutoff = minCutoff + beta * Mathf.Abs(dx);
+            x = Mathf.Lerp(x, value, Alpha(cutoff, dt));
+            return x;
+        }
+
+        private static float Alpha(float cutoff, float dt)
+        {
+            float tau = 1f / (2f * Mathf.PI * cutoff);
+            return 1f / (1f + tau / dt);
+        }
+    }
+
     public void ParticleRing()
     {
 

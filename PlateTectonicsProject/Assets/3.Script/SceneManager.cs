@@ -1,5 +1,4 @@
-﻿using Leap;
-using System.Collections;
+﻿using System.Collections;
 using System.Collections.Generic;
 using Unity.VisualScripting;
 using UnityEngine;
@@ -25,12 +24,13 @@ public class SceneManager : MonoBehaviour
     }
     private void Update()
     {
-        Frame frame1 = player1_cursor.leapServiceProvider.CurrentFrame;
-        Frame frame2 = player2_cursor.leapServiceProvider.CurrentFrame;
+        // 플레이어별 Gemini 2 에 손이 몇 개 들어왔는지 (Leap 의 CurrentFrame.Hands.Count 대신)
+        int hands1 = player1_cursor.HandCount;
+        int hands2 = player2_cursor.HandCount;
         float mouseX = Input.GetAxis("Mouse X");
         float mouseY = Input.GetAxis("Mouse Y");
         bool IsMouseActivity = (mouseX != 0 || mouseY != 0);
-        if (frame1.Hands.Count > 0 || IsMouseActivity)
+        if (hands1 > 0 || IsMouseActivity)
         {
             if (!player1_cursor.gameObject.activeSelf)
             {
@@ -54,7 +54,7 @@ public class SceneManager : MonoBehaviour
                 SetActivePlayer(player1_cursor);
             }
         }
-        if (frame2.Hands.Count > 0 )
+        if (hands2 > 0 )
         {
             if (!player2_cursor.gameObject.activeSelf)
             {

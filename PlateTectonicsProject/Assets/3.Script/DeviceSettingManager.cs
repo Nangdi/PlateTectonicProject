@@ -5,7 +5,6 @@ using UnityEngine;
 using UnityEngine.Playables;
 using System.IO;
 using System.Text;
-using Leap;
 
 [System.Serializable]
 public class JsonData
@@ -17,6 +16,33 @@ public class JsonData
     public float motionSensitivity;
     public float mouseSpeed;
 
+    // ── Gemini 2 손 인식 ── (예전 파일에 없으면 아래 기본값을 쓴다)
+    // 손 모델(MediaPipe)이 손이라고 볼 최소 점수 (0~1, 높이면 오인식이 줄고 놓치는 경우가 늘어남)
+    public float geminiModelScore = 0.5f;
+    // 펴진 손가락이 이 개수 이하면 주먹 (클릭)
+    public int geminiFistMaxFingers = 1;
+    // 커서 방향 뒤집기 (카메라를 놓은 방향에 맞춘다)
+    public bool geminiFlipX = false;
+    public bool geminiFlipY = false;
+    // 장치가 없거나 끊겼을 때 다시 연결을 시도하는 간격 (초)
+    public float geminiReconnectSeconds = 3f;
+
+    // ── 두 손 동작 거리 (cm, 두 손바닥 사이) ── 기본값은 예전 motionSensitivity 0.5 일 때와 거의 같다 (12.5 → 12cm, 조절바가 1cm 단위)
+    // 수렴형(ZoomOut): 두 손이 이 거리보다 가까워지면 실행
+    public float handsCloseCm = 12f;
+    // 발산형(ZoomIn): 두 손이 이 거리보다 멀어지면 실행
+    public float handsFarCm = 35f;
+    // 보존형(HandsMoveUpDown): 두 손의 높이 차이나 앞뒤 차이가 이 거리보다 커지면 실행
+    public float handsUpDownCm = 20f;
+
+    // ── 커서 떨림 보정 ── (handStability 조절바와 함께 쓴다)
+    // 멈춤 범위: 커서가 이 범위(화면 폭 %) 안에서 흔들리면 움직이지 않는다. 0 = 끔
+    public float cursorDeadzonePercent = 0.6f;
+    // 높이 떨림 보정 (0~1): 커서 위아래를 정하는 손 높이(깊이) 값을 따로 거르는 세기
+    public float cursorHeightSmoothing = 0.5f;
+    // 빠른 움직임 반응 (0~1): 낮을수록 멈춰 있을 때 덜 흔들리고, 높을수록 빨리 움직일 때 덜 늦다
+    public float cursorFastResponse = 0.3f;
+
     /// <summary>
     /// 저장된 값이 비어있거나 깨졌을 때 사용하는 기본값.
     /// </summary>
@@ -27,6 +53,12 @@ public class JsonData
             P1SerialNum = "",
             P2SerialNum = "",
             handHeight = 0.3f,
+            handsCloseCm = 12f,
+            handsFarCm = 35f,
+            handsUpDownCm = 20f,
+            cursorDeadzonePercent = 0.6f,
+            cursorHeightSmoothing = 0.5f,
+            cursorFastResponse = 0.3f,
             handStability = 0.5f,
             motionSensitivity = 0.5f,
             mouseSpeed = 0.5f,
@@ -45,11 +77,26 @@ public class JsonData
         handStability = SanitizeFloat(handStability, 0.5f);
         motionSensitivity = SanitizeFloat(motionSensitivity, 0.5f);
         mouseSpeed = SanitizeFloat(mouseSpeed, 0.5f);
+
+        geminiModelScore = SanitizeFloat(geminiModelScore, 0.5f);
+        geminiFistMaxFingers = Mathf.Clamp(geminiFistMaxFingers, 0, 4);
+        if (float.IsNaN(geminiReconnectSeconds) || geminiReconnectSeconds < 0.5f) geminiReconnectSeconds = 3f;
+
+        // 예전 파일에 값이 없으면 0 으로 읽히므로 기본값으로 돌린다
+        handsCloseCm = SanitizeCm(handsCloseCm, 12f, 3f, 40f);
+        handsFarCm = SanitizeCm(handsFarCm, 35f, 10f, 100f);
+        handsUpDownCm = SanitizeCm(handsUpDownCm, 20f, 3f, 60f);
+        cursorDeadzonePercent = float.IsNaN(cursorDeadzonePercent) ? 0.6f : Mathf.Clamp(cursorDeadzonePercent, 0f, 3f);
+        cursorHeightSmoothing = SanitizeFloat(cursorHeightSmoothing, 0.5f);
+        cursorFastResponse = SanitizeFloat(cursorFastResponse, 0.3f);
+
+        // 멀어짐 기준은 가까워짐 기준보다 커야 한다
+        if (handsFarCm < handsCloseCm + 5f) handsFarCm = handsCloseCm + 5f;
     }
 
     private static string SanitizeSerial(string value)
     {
-        // 시리얼 넘버 앞뒤 공백은 Leap의 SerialNumber 비교(==)를 실패시키므로 반드시 제거한다.
+        // 시리얼 넘버 앞뒤 공백은 장치 시리얼 비교(==)를 실패시키므로 반드시 제거한다.
         return string.IsNullOrEmpty(value) ? "" : value.Trim();
     }
 
@@ -57,6 +104,12 @@ public class JsonData
     {
         if (float.IsNaN(value) || float.IsInfinity(value)) return fallback;
         return Mathf.Clamp01(value);
+    }
+
+    private static float SanitizeCm(float value, float fallback, float min, float max)
+    {
+        if (float.IsNaN(value) || float.IsInfinity(value) || value <= 0f) return fallback;
+        return Mathf.Clamp(value, min, max);
     }
 
     public JsonData Clone()
@@ -74,10 +127,11 @@ public class DeviceSettingManager : MonoBehaviour
 
     public JsonData jsondata;
 
+    // 플레이어별 Gemini 2 손 인식 (Leap 의 LeapServiceProvider 를 대신함)
     [SerializeField]
-    LeapServiceProvider provider1;
+    GeminiHandTracker tracker1;
     [SerializeField]
-    LeapServiceProvider provider2;
+    GeminiHandTracker tracker2;
 
     private string filePath;
     private string backupPath;
@@ -108,7 +162,6 @@ public class DeviceSettingManager : MonoBehaviour
         tempPath = filePath + ".tmp";
 
         LoadData();
-        ApplyToProviders();
     }
 
     private void OnApplicationQuit()
@@ -121,9 +174,9 @@ public class DeviceSettingManager : MonoBehaviour
         if (instance == this) instance = null;
     }
 
-    public LeapServiceProvider GetProvider(int playerIndex)
+    public GeminiHandTracker GetTracker(int playerIndex)
     {
-        return playerIndex == 0 ? provider1 : provider2;
+        return playerIndex == 0 ? tracker1 : tracker2;
     }
 
     public string GetSerial(int playerIndex)
@@ -134,6 +187,7 @@ public class DeviceSettingManager : MonoBehaviour
 
     /// <summary>
     /// 메모리상의 설정만 바꾼다. 실제 파일 저장은 SaveData()를 호출해야 한다.
+    /// GeminiHandTracker 가 매 프레임 이 값을 읽어, 바뀌면 그 장치로 다시 연결한다.
     /// </summary>
     public void SetSerial(int playerIndex, string serial)
     {
@@ -142,56 +196,15 @@ public class DeviceSettingManager : MonoBehaviour
 
         if (playerIndex == 0) jsondata.P1SerialNum = serial;
         else jsondata.P2SerialNum = serial;
-
-        ApplyToProvider(playerIndex, serial);
     }
 
     /// <summary>
-    /// 저장된 시리얼을 두 프로바이더에 반영한다.
-    /// </summary>
-    public void ApplyToProviders()
-    {
-        ApplyToProvider(0, GetSerial(0));
-        ApplyToProvider(1, GetSerial(1));
-    }
-
-    private void ApplyToProvider(int playerIndex, string serial)
-    {
-        LeapServiceProvider provider = GetProvider(playerIndex);
-        if (provider == null)
-        {
-            Debug.LogWarning($"[DeviceSettingManager] Player{playerIndex + 1}의 LeapServiceProvider가 연결되어 있지 않습니다.");
-            return;
-        }
-
-        if (provider.CurrentMultipleDeviceMode != LeapServiceProvider.MultipleDeviceMode.Specific)
-        {
-            // Specific 모드가 아니면 SpecificSerialNumber 세터가 경고만 내고 아무것도 하지 않는다.
-            Debug.LogWarning($"[DeviceSettingManager] Player{playerIndex + 1} 프로바이더의 Multiple Device Mode가 'Specific'이 아니라 시리얼 지정을 건너뜁니다.");
-            return;
-        }
-
-        provider.SpecificSerialNumber = serial ?? NoDevice;
-    }
-
-    /// <summary>
-    /// 현재 프로바이더가 실제로 물고 있는 디바이스 시리얼(없으면 빈 문자열).
+    /// 현재 그 플레이어의 트래커가 실제로 연 장치 시리얼(없으면 빈 문자열).
     /// </summary>
     public string GetCurrentDeviceSerial(int playerIndex)
     {
-        LeapServiceProvider provider = GetProvider(playerIndex);
-        if (provider == null) return "";
-
-        try
-        {
-            Device device = provider.CurrentDevice;
-            return device != null ? device.SerialNumber : "";
-        }
-        catch (Exception e)
-        {
-            Debug.LogWarning($"[DeviceSettingManager] CurrentDevice 조회 실패: {e.Message}");
-            return "";
-        }
+        GeminiHandTracker tracker = GetTracker(playerIndex);
+        return tracker != null ? tracker.DeviceSerial : "";
     }
 
     /// <summary>

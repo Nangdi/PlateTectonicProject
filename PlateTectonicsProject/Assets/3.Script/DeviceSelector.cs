@@ -1,20 +1,21 @@
-using Leap;
 using System;
 using System.Collections.Generic;
 using System.Text;
 using TMPro;
 using UnityEngine;
 
+// 설정창의 플레이어별 장치(Gemini 2) 선택 드롭다운. Leap 버전에서 Gemini 버전으로 바꿨다.
+// 연결된 Gemini 장치의 시리얼을 Orbbec SDK 로 읽어 목록을 만들고, 고르면 DeviceSettingManager 에 넣는다.
+// 트래커(GeminiHandTracker)는 바뀐 시리얼을 바로 읽어 그 장치로 다시 연결한다. 파일 저장은 세이브 버튼/키.
 public class DeviceSelector : MonoBehaviour
 {
     /// <summary>드롭다운 0번에 항상 들어가는 "디바이스 미지정" 항목.</summary>
     public const string NoneLabel = "없음";
 
-    public LeapServiceProvider[] provider = new LeapServiceProvider[2];
     [SerializeField]
     private TMP_Dropdown[] playerDevice = new TMP_Dropdown[2];
-    [SerializeField]
-    private DeviceList devices = new DeviceList();
+    /// <summary>지금 PC 에 연결된 Gemini 장치 시리얼.</summary>
+    private readonly List<string> connectedSerials = new List<string>();
 
     [Header("현재 인식중인 프로바이더 정보를 표시할 텍스트(선택)")]
     [SerializeField]
@@ -36,8 +37,6 @@ public class DeviceSelector : MonoBehaviour
     /// <summary>
     /// 연결된 디바이스를 다시 훑고 드롭다운과 상태 표시를 갱신한다.
     /// 설정창을 열 때 Option에서 호출한다.
-    /// 씬 로드 시점에 자동으로 부르지 않는 이유: GetLeapController()가 컨트롤러를 조기에 생성해
-    /// DeviceSettingManager가 시리얼을 적용하기 전에 엉뚱한 디바이스에 붙을 수 있기 때문이다.
     /// </summary>
     public void RefreshDevices()
     {
@@ -69,16 +68,25 @@ public class DeviceSelector : MonoBehaviour
     }
 
     /// <summary>
-    /// 두 프로바이더가 보고하는 디바이스를 모두 합쳐 시리얼 목록을 만든다.
+    /// 연결된 Gemini 장치 시리얼과, 트래커가 지금 열고 있는 장치 시리얼을 합쳐 목록을 만든다.
     /// </summary>
     private void CollectSerialNumbers()
     {
         serialNumbers.Clear();
         serialNumbers.Add(DeviceSettingManager.NoDevice); // index 0 == "없음"
 
-        for (int p = 0; p < provider.Length; p++)
+        connectedSerials.Clear();
+        connectedSerials.AddRange(GeminiHandTracker.ListDeviceSerials());
+        for (int p = 0; p < 2; p++)
         {
-            AppendDevicesOf(provider[p]);
+            string current = GetCurrentDeviceSerial(p);
+            if (!string.IsNullOrEmpty(current) && !connectedSerials.Contains(current)) connectedSerials.Add(current);
+        }
+        foreach (string serial in connectedSerials)
+        {
+            if (serialNumbers.Contains(serial)) continue;
+            serialNumbers.Add(serial);
+            Debug.Log("[DeviceSelector] Gemini Serial Number: " + serial);
         }
 
         // 저장된 시리얼이 현재 목록에 없어도(디바이스를 뽑아둔 경우) 선택 상태를 잃지 않도록 남겨둔다.
@@ -88,37 +96,6 @@ public class DeviceSelector : MonoBehaviour
         if (serialNumbers.Count <= 1)
         {
             Debug.Log("[DeviceSelector] 연결된 디바이스가 존재하지 않습니다.");
-        }
-    }
-
-    private void AppendDevicesOf(LeapServiceProvider playerProvider)
-    {
-        if (playerProvider == null) return;
-
-        try
-        {
-            Controller controller = playerProvider.GetLeapController();
-            if (controller == null) return;
-
-            devices = controller.Devices;
-            if (devices == null) return;
-
-            for (int i = 0; i < devices.Count; i++)
-            {
-                Device device = devices[i];
-                if (device == null) continue;
-
-                string serial = (device.SerialNumber ?? "").Trim();
-                if (string.IsNullOrEmpty(serial)) continue;
-                if (serialNumbers.Contains(serial)) continue;
-
-                serialNumbers.Add(serial);
-                Debug.Log("[DeviceSelector] Device Serial Number: " + serial);
-            }
-        }
-        catch (Exception e)
-        {
-            Debug.LogWarning("[DeviceSelector] 디바이스 목록 조회 실패: " + e.Message);
         }
     }
 
@@ -195,13 +172,7 @@ public class DeviceSelector : MonoBehaviour
 
     private bool IsConnected(string serial)
     {
-        if (devices == null) return false;
-        for (int i = 0; i < devices.Count; i++)
-        {
-            Device device = devices[i];
-            if (device != null && (device.SerialNumber ?? "").Trim() == serial) return true;
-        }
-        return false;
+        return connectedSerials.Contains(serial);
     }
 
     private string GetCurrentDeviceSerial(int playerIndex)
@@ -209,16 +180,6 @@ public class DeviceSelector : MonoBehaviour
         if (DeviceSettingManager.instance != null)
         {
             return (DeviceSettingManager.instance.GetCurrentDeviceSerial(playerIndex) ?? "").Trim();
-        }
-
-        if (playerIndex < provider.Length && provider[playerIndex] != null)
-        {
-            try
-            {
-                Device device = provider[playerIndex].CurrentDevice;
-                return device != null ? (device.SerialNumber ?? "").Trim() : "";
-            }
-            catch (Exception) { /* 아직 컨트롤러가 없을 수 있다 */ }
         }
         return "";
     }
@@ -228,10 +189,6 @@ public class DeviceSelector : MonoBehaviour
         if (DeviceSettingManager.instance != null)
         {
             return (DeviceSettingManager.instance.GetSerial(playerIndex) ?? "").Trim();
-        }
-        if (playerIndex < provider.Length && provider[playerIndex] != null)
-        {
-            return (provider[playerIndex].SpecificSerialNumber ?? "").Trim();
         }
         return "";
     }
@@ -296,26 +253,13 @@ public class DeviceSelector : MonoBehaviour
     {
         string saved = GetSavedSerial(playerIndex);
         string current = GetCurrentDeviceSerial(playerIndex);
-        string deviceId = GetCurrentDeviceId(playerIndex);
+        GeminiHandTracker tracker = DeviceSettingManager.instance != null ? DeviceSettingManager.instance.GetTracker(playerIndex) : null;
 
-        string savedText = string.IsNullOrEmpty(saved) ? NoneLabel : saved;
-        string currentText = string.IsNullOrEmpty(current) ? "인식 없음" : $"{current} (ID:{deviceId})";
+        string savedText = string.IsNullOrEmpty(saved) ? (playerIndex == 0 ? "자동 (첫 장치)" : NoneLabel) : saved;
+        string currentText = string.IsNullOrEmpty(current) ? "인식 없음" : current;
+        if (tracker != null) currentText += $"  ({tracker.Status})";
 
         return $"P{playerIndex + 1} 설정: {savedText}\n     현재 인식: {currentText}";
-    }
-
-    private string GetCurrentDeviceId(int playerIndex)
-    {
-        if (playerIndex >= provider.Length || provider[playerIndex] == null) return "-";
-        try
-        {
-            Device device = provider[playerIndex].CurrentDevice;
-            return device != null ? device.DeviceID.ToString() : "-";
-        }
-        catch (Exception)
-        {
-            return "-";
-        }
     }
 
     /// <summary>
@@ -324,8 +268,8 @@ public class DeviceSelector : MonoBehaviour
     /// </summary>
     public void SettingSerialNum()
     {
-        if (deviceDatas == null || deviceDatas.Length < 2) return;
-        if (provider[0] != null && deviceDatas[0] != null) provider[0].SpecificSerialNumber = deviceDatas[0].serialNumber;
-        if (provider[1] != null && deviceDatas[1] != null) provider[1].SpecificSerialNumber = deviceDatas[1].serialNumber;
+        if (deviceDatas == null || deviceDatas.Length < 2 || DeviceSettingManager.instance == null) return;
+        if (deviceDatas[0] != null) DeviceSettingManager.instance.SetSerial(0, deviceDatas[0].serialNumber);
+        if (deviceDatas[1] != null) DeviceSettingManager.instance.SetSerial(1, deviceDatas[1].serialNumber);
     }
 }
